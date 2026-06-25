@@ -1,0 +1,4178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endorse Football — From Zero to Legend</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- FontAwesome for Premium Vector Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+<style>
+  :root {
+    --red: #8b5cf6; /* Primary galactic purple */
+    --red-dark: #5b21b6; /* Deep violet */
+    --red-light: #a78bfa; /* Bright lavender */
+    --black: #05020a; /* True deep space black */
+    --dark: #0b0714; /* Deep violet dark background */
+    --darker: #0d0a1b; /* Outer space dark grey-violet */
+    --grey: #130f24; /* Premium dark card background */
+    --mid: #1d1838; /* Accent border and divider color */
+    --text: #dcd7ec; /* Clean lavender-white readable text */
+    --white: #ffffff;
+    --gold: #f5c518;
+    --neon-violet: #d946ef; /* Energetic pink-violet highlight */
+    --neon-blue: #06b6d4; /* Cyber cyan highlight */
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { 
+    scroll-behavior: smooth; 
+    background: var(--black);
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--black);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--mid);
+    border-radius: 4px;
+    border: 2px solid var(--black);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--red);
+  }
+
+  body {
+    background: transparent;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+    cursor: none; /* Hide default cursor to use premium custom cursor */
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--neon-violet);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.05s linear;
+    mix-blend-mode: screen;
+    box-shadow: 0 0 10px var(--neon-violet);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(167, 139, 250, 0.4);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99998;
+    transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s, background-color 0.3s, width 0.3s, height 0.3s;
+    mix-blend-mode: screen;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.1);
+  }
+  body:hover .cursor-ring { border-color: rgba(139, 92, 246, 0.8); }
+
+  /* Cursor Hover States */
+  .cursor-hover .cursor {
+    transform: scale(1.5);
+    background: var(--neon-blue);
+    box-shadow: 0 0 15px var(--neon-blue);
+  }
+  .cursor-hover .cursor-ring {
+    width: 50px; height: 50px;
+    border-color: rgba(6, 182, 212, 0.8);
+    background: rgba(6, 182, 212, 0.05);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9000; opacity: 0.35;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px;
+    height: 80px;
+    background: rgba(5, 2, 10, 0.8);
+    backdrop-filter: blur(25px);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+    animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .nav-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: none;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .brand-logo-img {
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.75));
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s ease;
+  }
+  .brand-logo-img:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 18px rgba(217, 70, 239, 0.9));
+  }
+  @keyframes pulseLogo {
+    from { transform: scale(1); filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.6)); }
+    to { transform: scale(1.06) rotate(5deg); filter: drop-shadow(0 0 16px rgba(217, 70, 239, 0.8)); }
+  }
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .nav-logo-text span { color: var(--red-light); }
+
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--text); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    position: relative; padding: 6px 0;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: linear-gradient(90deg, var(--red-light), var(--neon-violet));
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a.active { color: var(--neon-violet); }
+  .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  .nav-cta {
+    color: var(--white);
+    border: none; padding: 12px 30px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; cursor: none;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  }
+  .nav-cta.whatsapp-btn {
+    background: rgba(139, 92, 246, 0.15);
+    border: 1.5px solid var(--red-light);
+    color: var(--white);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.25);
+  }
+  .nav-cta.whatsapp-btn:hover { 
+    background: var(--red);
+    color: var(--white);
+    transform: scale(1.08); 
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+  }
+  .nav-cta.instagram-btn {
+    background: rgba(139, 92, 246, 0.15);
+    border: 1.5px solid var(--red-light);
+    color: var(--white);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.25);
+  }
+  .nav-cta.instagram-btn:hover { 
+    background: var(--red);
+    color: var(--white);
+    transform: scale(1.08); 
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+  }
+  .nav-cta i {
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .nav-cta:hover i {
+    transform: scale(1.2) rotate(8deg);
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: transparent;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 75% 50%, rgba(139,92,246,0.06) 0%, transparent 70%);
+    animation: pulse-glow 4s ease-in-out infinite alternate;
+  }
+  @keyframes pulse-glow {
+    from { opacity: 0.5; transform: scale(1); }
+    to { opacity: 0.9; transform: scale(1.03); }
+  }
+
+  /* Diagonal red slash */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    top: -10%; right: 30%; bottom: -10%;
+    width: 3px;
+    background: linear-gradient(to bottom, transparent, var(--red), transparent);
+    transform: rotate(15deg);
+    opacity: 0.3;
+    animation: slash-pulse 3s ease-in-out infinite alternate;
+  }
+  @keyframes slash-pulse { from { opacity: 0.2; } to { opacity: 0.5; } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 100px 80px;
+    opacity: 0;
+  }
+  .app-loaded .hero-content {
+    animation: fadeInLeft 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+  }
+  @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: translateX(0); } }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 800; letter-spacing: 4px;
+    color: var(--red-light); text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 40px; height: 2px; background: var(--red);
+    transform: scaleX(0); transform-origin: left;
+  }
+  .app-loaded .hero-tag::before {
+    animation: expand 1.2s 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes expand { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.8rem, 7vw, 6.2rem);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+  }
+  .hero-title .line-red { color: var(--red-light); display: block; filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.3)); }
+  .hero-title .line-white { color: var(--white); display: block; }
+
+
+
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.7; color: var(--text);
+    max-width: 500px; margin-bottom: 40px;
+    font-weight: 300;
+    opacity: 0;
+  }
+  .app-loaded .hero-desc {
+    animation: fadeIn 1.6s 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .hero-btns { display: flex; gap: 20px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--red); color: var(--white);
+    padding: 18px 40px; border: none; cursor: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    opacity: 0;
+  }
+  .app-loaded .btn-primary {
+    animation: fadeInUp 1.2s 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--red-light), var(--neon-violet));
+    transform: translateX(-100%) skewX(-15deg);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-primary:hover::before { transform: translateX(0) skewX(-15deg); }
+  .btn-primary:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 8px 25px rgba(217, 70, 239, 0.5);
+  }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 18px 40px; border: 1.5px solid rgba(255,255,255,0.2); cursor: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    transition: border-color 0.3s, color 0.3s, transform 0.3s, background 0.3s;
+    opacity: 0;
+  }
+  .app-loaded .btn-outline {
+    animation: fadeInUp 1.2s 1.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .btn-outline:hover { 
+    border-color: var(--neon-violet); 
+    color: var(--neon-violet); 
+    transform: translateY(-3px); 
+    background: rgba(217, 70, 239, 0.05);
+  }
+
+  .hero-image-side {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    overflow: visible;
+    animation: fadeInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+  }
+  @keyframes fadeInRight { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+
+  .hero-visual-container {
+    position: relative;
+    width: 90%;
+    max-width: 480px;
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    background: rgba(11, 7, 20, 0.35);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    backdrop-filter: blur(15px);
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(139, 92, 246, 0.15);
+  }
+
+  .hero-player-bg-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    filter: saturate(1.1) brightness(0.9) contrast(1.1);
+    mix-blend-mode: lighten;
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    animation: floatVisual 6s ease-in-out infinite alternate;
+  }
+  @keyframes floatVisual {
+    from { transform: translateY(0px) scale(1); }
+    to { transform: translateY(-16px) scale(1.03); }
+  }
+
+  .hero-canvas-3d {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: auto;
+  }
+
+  /* Decorative number */
+  .hero-number {
+    position: absolute; bottom: 80px; right: -30px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20rem; line-height: 1;
+    color: rgba(139,92,246,0.035);
+    pointer-events: none; user-select: none;
+    animation: rotateNumber 24s ease-in-out infinite alternate;
+  }
+  @keyframes rotateNumber { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+
+  /* Stats bar */
+  .hero-stats {
+    position: relative;
+    z-index: 3;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(139,92,246,0.25);
+    border-bottom: 1px solid rgba(139,92,246,0.25);
+    background: rgba(5, 2, 10, 0.7);
+    backdrop-filter: blur(15px);
+    grid-column: 1 / span 2;
+    margin-top: 50px;
+  }
+  .stat-item {
+    padding: 24px 40px;
+    border-right: 1px solid rgba(139,92,246,0.15);
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; 
+    background: linear-gradient(135deg, var(--white) 30%, var(--red-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  /* TRUSTED BY */
+  #trusted {
+    background: var(--darker);
+    border-top: 1px solid rgba(139,92,246,0.1);
+    border-bottom: 1px solid rgba(139,92,246,0.1);
+    padding: 35px 80px;
+    display: flex; align-items: center; gap: 60px;
+    overflow: hidden;
+  }
+  .trusted-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 4px; color: var(--neon-violet);
+    white-space: nowrap; min-width: max-content;
+  }
+  .trusted-marquee-container {
+    width: 100%;
+    overflow: hidden;
+  }
+  .trusted-logos {
+    display: flex; gap: 80px; align-items: center;
+    width: max-content;
+    animation: scrollLogos 24s linear infinite;
+  }
+  @keyframes scrollLogos {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .trusted-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem; letter-spacing: 3px; color: rgba(220, 215, 236, 0.35);
+    white-space: nowrap; transition: color 0.3s, transform 0.3s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .trusted-logo i {
+    font-size: 1.1rem;
+    color: rgba(139, 92, 246, 0.4);
+    transition: color 0.3s;
+  }
+  .trusted-logo:hover { 
+    color: var(--white); 
+    transform: scale(1.05);
+  }
+  .trusted-logo:hover i {
+    color: var(--neon-violet);
+  }
+
+  /* SECTION STYLES */
+  section { position: relative; overflow: hidden; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 4px; color: var(--red-light);
+    text-transform: uppercase; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 700;
+  }
+  .section-label::before {
+    content: ''; width: 30px; height: 2px; background: var(--red-light);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    letter-spacing: 2px; line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  /* ABOUT SECTION */
+  #about {
+    padding: 140px 80px;
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px; align-items: center;
+    background: transparent;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--grey);
+    border: 1px solid rgba(139,92,246,0.15);
+    padding: 50px;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    transition: border-color 0.4s, box-shadow 0.4s;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .about-card:hover { 
+    border-color: var(--red-light); 
+    box-shadow: 0 20px 50px rgba(139, 92, 246, 0.15);
+  }
+  .about-card-num {
+    position: absolute; top: -30px; right: 30px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem; color: rgba(139,92,246,0.06);
+    line-height: 1; pointer-events: none;
+  }
+  .about-items { display: flex; flex-direction: column; gap: 28px; }
+  .about-item {
+    display: flex; gap: 24px; align-items: flex-start;
+    padding: 24px; background: rgba(139,92,246,0.03);
+    border-left: 4px solid var(--red);
+    transition: background 0.3s, transform 0.3s, border-color 0.3s;
+  }
+  .about-item:hover { 
+    background: rgba(139,92,246,0.08); 
+    transform: translateX(8px); 
+    border-left-color: var(--neon-violet);
+  }
+  .about-item-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; color: var(--red-light); line-height: 1; min-width: 40px;
+  }
+  .about-item-text h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.15rem; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 6px;
+    color: var(--white);
+  }
+  .about-item-text p { font-size: 0.95rem; color: var(--text); line-height: 1.6; font-weight: 300; }
+
+  .about-content .section-title span { color: var(--neon-violet); }
+  .about-desc { color: var(--text); line-height: 1.8; margin-bottom: 32px; font-size: 1.05rem; font-weight: 300; }
+  .about-quote {
+    border-left: 3px solid var(--neon-violet);
+    padding-left: 24px; margin: 28px 0;
+    font-style: italic; color: var(--text);
+    font-size: 1rem; line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* FEATURES SECTION */
+  #features {
+    padding: 140px 80px;
+    background: transparent;
+  }
+  .features-header { text-align: center; margin-bottom: 80px; }
+  .features-header .section-label { justify-content: center; }
+  .features-header .section-label::before { display: none; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    background: rgba(19, 15, 36, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 48px 36px;
+    position: relative; overflow: hidden;
+    transition: background 0.4s, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s, border-color 0.4s;
+    border: 1px solid rgba(167, 139, 250, 0.15);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(167, 139, 250, 0.02);
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--neon-blue), var(--neon-violet));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .feature-card:hover { 
+    background: rgba(28, 20, 52, 0.85); 
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--neon-violet);
+    box-shadow: 0 20px 45px rgba(217, 70, 239, 0.18), inset 0 0 25px rgba(217, 70, 239, 0.06);
+  }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon {
+    width: 64px; height: 64px; margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(139,92,246,0.1);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    font-size: 1.8rem;
+    color: var(--red-light);
+    transition: background 0.3s, transform 0.4s, color 0.3s, box-shadow 0.3s;
+  }
+  .feature-card:hover .feature-icon { 
+    background: linear-gradient(135deg, var(--red), var(--neon-violet)); 
+    color: var(--white);
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(217, 70, 239, 0.6);
+  }
+  .feature-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 14px;
+    color: var(--white);
+  }
+  .feature-desc { font-size: 0.95rem; color: var(--text); line-height: 1.6; font-weight: 300; }
+
+  /* EVENTS HUB SECTION */
+  #scouting-hub {
+    padding: 140px 80px;
+    background: transparent;
+    border-top: 1px solid rgba(139,92,246,0.15);
+  }
+  .events-tabs-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 50px;
+  }
+  .btn-tab {
+    background: transparent;
+    color: var(--text);
+    border: 1.5px solid rgba(139, 92, 246, 0.2);
+    padding: 12px 30px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: none;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .btn-tab.active, .btn-tab:hover {
+    border-color: var(--neon-violet);
+    color: var(--white);
+    background: rgba(217, 70, 239, 0.1);
+    box-shadow: 0 0 20px rgba(217, 70, 239, 0.2);
+  }
+  
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+  .event-card {
+    background: var(--grey);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+    display: flex;
+    flex-direction: column;
+  }
+  .event-card:hover {
+    border-color: var(--neon-violet);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(139, 92, 246, 0.2);
+  }
+  .event-img-wrap {
+    width: 100%;
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+  }
+  .event-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .event-card:hover .event-img {
+    transform: scale(1.05);
+  }
+  .event-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(5, 2, 10, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--neon-violet);
+    color: var(--white);
+    padding: 6px 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 4px;
+  }
+  .event-details {
+    padding: 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .event-meta {
+    display: flex;
+    gap: 20px;
+    color: var(--red-light);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .event-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .event-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .event-desc {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  /* BIG STATEMENT */
+  #statement {
+    padding: 170px 80px;
+    text-align: center;
+    background: transparent;
+    position: relative;
+  }
+  #statement::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 20% 50%, rgba(139,92,246,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(139,92,246,0.05) 0%, transparent 70%);
+  }
+  .statement-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7.5vw, 6.5rem);
+    line-height: 1; letter-spacing: 3px;
+    position: relative;
+    background: linear-gradient(135deg, var(--white) 30%, var(--red-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .statement-text span { 
+    background: linear-gradient(90deg, var(--neon-violet), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(217, 70, 239, 0.4));
+  }
+
+  /* TEAM SECTION */
+  #team {
+    padding: 140px 80px;
+    background: transparent;
+    border-top: 1px solid rgba(139,92,246,0.1);
+  }
+  .team-header { margin-bottom: 80px; }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+  .team-card {
+    background: var(--grey);
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(139,92,246,0.12);
+    transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  }
+  .team-card:hover { 
+    border-color: var(--neon-violet); 
+    transform: translateY(-10px); 
+    box-shadow: 0 20px 45px rgba(139, 92, 246, 0.2);
+  }
+  .team-img-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(160deg, #100a1c 0%, #1c0338 60%, #05020a 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 5rem; color: rgba(167, 139, 250, 0.25);
+    transition: filter 0.4s, transform 0.4s;
+    position: relative;
+  }
+  .team-img-placeholder::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 40%, rgba(139,92,246,0.15) 0%, transparent 60%);
+  }
+  .team-avatar-icon {
+    font-size: 4.5rem;
+    filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.4));
+    transition: transform 0.4s ease, color 0.4s;
+  }
+  .team-card:hover .team-avatar-icon { 
+    transform: scale(1.1) rotate(5deg); 
+    color: var(--neon-violet);
+  }
+  .team-card:hover .team-img-placeholder { transform: scale(1.04); }
+  
+  .team-info {
+    padding: 28px;
+    background: linear-gradient(to top, rgba(5,2,10,1) 0%, rgba(5,2,10,0.85) 60%, transparent 100%);
+    position: absolute; bottom: 0; left: 0; right: 0;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .team-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; letter-spacing: 2px;
+    color: var(--white);
+  }
+  .team-role {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 3px; color: var(--red-light);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  /* MISSION */
+  #mission {
+    padding: 140px 80px;
+    display: grid; grid-template-columns: 1.20fr 0.80fr;
+    gap: 80px; align-items: center;
+    background: transparent;
+    border-top: 1px solid rgba(139,92,246,0.15);
+  }
+  .mission-story-wrapper {
+    position: relative;
+    margin-top: 36px;
+    padding-top: 14px;
+  }
+  .mission-story {
+    background: var(--grey);
+    border: 1px solid rgba(139,92,246,0.15);
+    padding: 44px;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  }
+  .mission-story-tag {
+    position: absolute; top: 0; left: 30px;
+    background: linear-gradient(135deg, var(--red), var(--neon-violet));
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; padding: 5px 16px;
+    box-shadow: 0 4px 10px rgba(217, 70, 239, 0.4);
+    z-index: 5;
+  }
+  .mission-story p { color: var(--text); line-height: 1.8; font-size: 1rem; font-weight: 300; }
+  .mission-story p + p { margin-top: 20px; }
+
+  .mission-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 500px;
+  }
+  
+  /* HOLOGRAPHIC FOOTBALL HUD INTERFACE */
+  .holo-football-container {
+    width: 410px;
+    height: 410px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  @keyframes rotateOrbit1 {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes rotateOrbit2 {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+  @keyframes scanMove {
+    0% { transform: translateY(-80px); opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { transform: translateY(80px); opacity: 0.2; }
+  }
+  @keyframes sphereFloat {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.02); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  
+  .holo-football-svg {
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+  }
+  .holo-orbit-1 {
+    transform-origin: 200px 200px;
+    animation: rotateOrbit1 25s linear infinite;
+  }
+  .holo-orbit-2 {
+    transform-origin: 200px 200px;
+    animation: rotateOrbit2 18s linear infinite;
+  }
+  .holo-orbit-3 {
+    transform-origin: 200px 200px;
+    animation: rotateOrbit1 30s linear infinite;
+  }
+  .holo-ball-sphere {
+    transform-origin: 200px 200px;
+    animation: sphereFloat 5s ease-in-out infinite, rotateOrbit1 40s linear infinite;
+  }
+  .holo-scan-line {
+    transform-origin: 200px 200px;
+    animation: scanMove 4s ease-in-out infinite alternate;
+  }
+  
+  .hud-panel {
+    position: absolute;
+    width: 140px;
+    background: rgba(19, 15, 36, 0.75);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    padding: 12px 14px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.15), inset 0 0 10px rgba(139, 92, 246, 0.05);
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    z-index: 2;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity: 0.85;
+  }
+  .hud-panel:hover {
+    opacity: 1;
+    border-color: var(--neon-violet);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), inset 0 0 15px rgba(139, 92, 246, 0.1);
+    transform: scale(1.05);
+  }
+  .hud-header {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--neon-violet);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hud-content {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.65rem;
+    color: var(--text);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .hud-blink {
+    width: 5px;
+    height: 5px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 6px #22c55e;
+    animation: ledPulse 1s infinite alternate;
+  }
+  @keyframes ledPulse {
+    from { opacity: 0.4; filter: drop-shadow(0 0 1px #22c55e); }
+    to { opacity: 1; filter: drop-shadow(0 0 5px #22c55e); }
+  }
+
+  /* HUD Panel Positioning */
+  .hud-top-left {
+    top: 15px;
+    left: -40px;
+  }
+  .hud-top-right {
+    top: 15px;
+    right: -40px;
+    border-color: rgba(6, 182, 212, 0.35);
+  }
+  .hud-top-right .hud-header {
+    color: var(--neon-blue);
+    border-bottom-color: rgba(6, 182, 212, 0.2);
+  }
+  .hud-top-right:hover {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3), inset 0 0 15px rgba(6, 182, 212, 0.1);
+  }
+  .hud-bottom-left {
+    bottom: 15px;
+    left: -40px;
+    border-color: rgba(6, 182, 212, 0.35);
+  }
+  .hud-bottom-left .hud-header {
+    color: var(--neon-blue);
+    border-bottom-color: rgba(6, 182, 212, 0.2);
+  }
+  .hud-bottom-left:hover {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3), inset 0 0 15px rgba(6, 182, 212, 0.1);
+  }
+  .hud-bottom-right {
+    bottom: 15px;
+    right: -40px;
+  }
+
+  /* Mini progress bar inside HUD */
+  .hud-progress-bar {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .hud-progress-fill {
+    height: 100%;
+    background: var(--neon-blue);
+    box-shadow: 0 0 5px var(--neon-blue);
+  }
+
+  /* Interactive blueprint grid overlay */
+  .hud-field-blueprint {
+    position: absolute;
+    bottom: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    padding: 10px;
+    background: rgba(19, 15, 36, 0.75);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.15), inset 0 0 10px rgba(139, 92, 246, 0.05);
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    z-index: 2;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity: 0.8;
+  }
+  .hud-field-blueprint:hover {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.08);
+    border-color: var(--neon-violet);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+  }
+
+  /* Runner Wireframe animation */
+  @keyframes runnerPulse {
+    0%, 100% {
+      opacity: 0.6;
+      stroke-width: 1.5;
+    }
+    50% {
+      opacity: 1;
+      stroke-width: 2.2;
+      filter: drop-shadow(0 0 4px var(--neon-blue));
+    }
+  }
+  .hud-runner-man path, .hud-runner-man line, .hud-runner-man polyline, .hud-runner-man circle {
+    animation: runnerPulse 2s infinite ease-in-out;
+  }
+
+  /* Terminal log below sphere */
+  .hud-terminal-log {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.55rem;
+    color: #22d3ee;
+    text-align: center;
+    line-height: 1.4;
+    background: rgba(10, 5, 24, 0.55);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    padding: 6px 16px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 10;
+    opacity: 0.8;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.1);
+  }
+
+  .mission-badge {
+    position: absolute; 
+    bottom: -15px; 
+    left: 50%; 
+    transform: translateX(-50%);
+    background: var(--red); 
+    color: var(--white);
+    padding: 16px 28px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 8px 100%);
+    box-shadow: 0 5px 15px rgba(139,92,246,0.4);
+    z-index: 10;
+  }
+  .mission-badge-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; line-height: 1;
+    background: linear-gradient(135deg, var(--white) 30%, var(--red-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .mission-badge-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* BENEFITS */
+  #benefits {
+    padding: 140px 80px;
+    background: transparent;
+    border-top: 1px solid rgba(139,92,246,0.15);
+  }
+  .benefits-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; margin-top: 60px;
+  }
+  .benefit-group {}
+  .benefit-group-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 800; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--neon-violet);
+    margin-bottom: 24px; padding-bottom: 12px;
+    border-bottom: 1px solid rgba(139,92,246,0.2);
+  }
+  .benefit-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: padding-left 0.3s, border-bottom-color 0.3s;
+  }
+  .benefit-item:hover { 
+    padding-left: 12px; 
+    border-bottom-color: rgba(139,92,246,0.3);
+  }
+  .benefit-icon-wrap {
+    color: var(--red-light);
+    font-size: 1.1rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+    transition: color 0.3s, transform 0.3s;
+  }
+  .benefit-item:hover .benefit-icon-wrap {
+    color: var(--neon-violet);
+    transform: scale(1.2);
+  }
+  .benefit-text { font-size: 1rem; color: var(--text); line-height: 1.6; font-weight: 300; }
+
+  /* CONTACT */
+  #contact {
+    padding: 140px 80px;
+    background: transparent;
+    display: grid; grid-template-columns: 0.9fr 1.1fr;
+    gap: 80px; align-items: start;
+    border-top: 1px solid rgba(139,92,246,0.15);
+  }
+  .contact-info {}
+  .contact-info .section-title span { color: var(--neon-violet); }
+  .contact-desc { color: var(--text); margin: 24px 0 40px; line-height: 1.7; font-weight: 300; font-size: 1.05rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+  .contact-detail {
+    display: flex; gap: 20px; align-items: center;
+    padding: 20px 24px; background: var(--grey);
+    border-left: 4px solid var(--red);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: transform 0.3s, border-left-color 0.3s;
+  }
+  .contact-detail:hover {
+    transform: translateX(6px);
+    border-left-color: var(--neon-violet);
+  }
+  .contact-detail-icon { 
+    font-size: 1.4rem; color: var(--red-light); 
+    width: 40px; height: 40px;
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-detail-text { font-size: 1rem; color: var(--white); font-weight: 500; }
+
+  .contact-form-container {
+    background: rgba(19, 15, 36, 0.6);
+    border: 1px solid rgba(139,92,246,0.2);
+    padding: 50px;
+    backdrop-filter: blur(15px);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+  }
+  .contact-form {}
+  .form-group { margin-bottom: 24px; position: relative; }
+  .form-group label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 2px; color: var(--text);
+    text-transform: uppercase; margin-bottom: 8px;
+    font-weight: 700;
+    transition: color 0.3s;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%; background: rgba(5, 2, 10, 0.5);
+    border: 1px solid rgba(139,92,246,0.2);
+    border-bottom: 2px solid rgba(139,92,246,0.4);
+    color: var(--white); padding: 16px 20px;
+    font-family: 'Barlow', sans-serif; font-size: 0.98rem;
+    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    outline: none;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--neon-violet);
+    border-bottom-color: var(--neon-violet);
+    background: rgba(139,92,246,0.06);
+    box-shadow: 0 0 15px rgba(217, 70, 239, 0.15);
+  }
+  .form-group input:focus + label,
+  .form-group textarea:focus + label {
+    color: var(--neon-violet);
+  }
+  .form-group textarea { height: 130px; resize: none; }
+
+  /* Error and Validation styling */
+  .form-group.error input,
+  .form-group.error textarea {
+    border-color: #ef4444;
+    border-bottom-color: #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.15);
+  }
+  .error-message {
+    color: #ef4444;
+    font-size: 0.75rem;
+    margin-top: 6px;
+    display: none;
+    font-weight: 500;
+  }
+  .form-group.error .error-message {
+    display: block;
+  }
+
+  .form-submit {
+    width: 100%; background: var(--red); color: var(--white);
+    border: none; padding: 20px; cursor: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(139,92,246,0.4);
+  }
+  .form-submit::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--red-light), var(--neon-violet));
+    transform: translateX(-100%) skewX(-10deg);
+    transition: transform 0.4s ease;
+  }
+  .form-submit:hover::before { transform: translateX(0) skewX(-10deg); }
+  .form-submit:hover { 
+    transform: scale(1.02); 
+    box-shadow: 0 8px 25px rgba(217, 70, 239, 0.5);
+  }
+  .form-submit span { position: relative; z-index: 1; }
+
+  /* ONLINE CTA */
+  #online-cta {
+    padding: 120px 80px;
+    text-align: center;
+    background: transparent;
+    position: relative; overflow: hidden;
+    border-top: 1px solid rgba(139,92,246,0.15);
+  }
+  #online-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(139,92,246,0.15) 0%, transparent 70%);
+    animation: pulse-glow-cta 4s ease-in-out infinite alternate;
+  }
+  @keyframes pulse-glow-cta {
+    from { opacity: 0.4; transform: scale(0.98); }
+    to { opacity: 0.8; transform: scale(1.02); }
+  }
+  .cta-ball {
+    position: absolute; right: 8%; top: 50%; transform: translateY(-50%);
+    width: 320px; height: 320px;
+    background: radial-gradient(circle at 35% 35%, rgba(139,92,246,0.25) 0%, rgba(76,29,149,0.15) 50%, transparent 70%);
+    border-radius: 50%;
+    border: 1.5px solid rgba(139,92,246,0.15);
+    animation: rotateBall 25s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes rotateBall {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to { transform: translateY(-50%) rotate(360deg); }
+  }
+  #online-cta .section-title { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: 30px; }
+  #online-cta .section-title span { color: var(--neon-violet); filter: drop-shadow(0 0 10px rgba(217, 70, 239, 0.4)); }
+
+  /* KICKFLIX INTERACTIVE ARENA */
+  #kickflix {
+    padding: 140px 80px;
+    background: transparent;
+    border-top: 1px solid rgba(139,92,246,0.15);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+  .kickflix-content .section-title span { color: var(--neon-blue); }
+  .kickflix-features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 30px 0;
+  }
+  .kickflix-feature {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .kickflix-feature-icon {
+    color: var(--neon-blue);
+    font-size: 1.2rem;
+  }
+  .kickflix-feature-text {
+    font-size: 0.98rem;
+    color: var(--text);
+    font-weight: 300;
+  }
+  
+  /* SVG Arena Simulator */
+  .kickflix-simulator {
+    background: rgba(19, 15, 36, 0.7);
+    border: 1.5px solid rgba(6, 182, 212, 0.25);
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5), inset 0 0 30px rgba(6, 182, 212, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s, box-shadow 0.4s;
+  }
+  .kickflix-simulator:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-blue);
+    box-shadow: 0 20px 40px rgba(6, 182, 212, 0.25), inset 0 0 30px rgba(6, 182, 212, 0.1);
+  }
+  .simulator-canvas-container {
+    width: 100%;
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: visible;
+  }
+  .simulator-canvas {
+    width: 100%;
+    height: 100%;
+  }
+  .simulator-btn-container {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+    justify-content: center;
+    width: 100%;
+  }
+  .btn-sim {
+    background: transparent;
+    color: var(--neon-blue);
+    border: 1.5px solid var(--neon-blue);
+    padding: 10px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: none;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .btn-sim:hover, .btn-sim.active {
+    background: var(--neon-blue);
+    color: var(--black);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+    transform: translateY(-2px);
+  }
+
+  /* Simulator SVG Net & Cap Pulsing Glow Animations */
+  @keyframes netPulse {
+    0%, 100% {
+      stroke: rgba(6, 182, 212, 0.5);
+      filter: drop-shadow(0 0 2px rgba(6, 182, 212, 0.3));
+    }
+    50% {
+      stroke: rgba(6, 182, 212, 1);
+      filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.8));
+    }
+  }
+  @keyframes capPulse {
+    0%, 100% {
+      fill: var(--neon-blue);
+      filter: drop-shadow(0 0 2px rgba(6, 182, 212, 0.4));
+    }
+    50% {
+      fill: var(--white);
+      filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.9));
+    }
+  }
+  .simulator-net {
+    animation: netPulse 2s infinite ease-in-out;
+  }
+  .simulator-net-cap {
+    animation: capPulse 2s infinite ease-in-out;
+  }
+
+  /* INSTAGRAM MOCKUP FEED */
+  #instagram-feed {
+    padding: 140px 80px;
+    background: transparent;
+    border-top: 1px solid rgba(139,92,246,0.15);
+    position: relative;
+  }
+  .ig-header-profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 50px;
+    background: var(--grey);
+    border: 1px solid rgba(139,92,246,0.12);
+    padding: 30px 40px;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s, box-shadow 0.4s;
+  }
+  .ig-header-profile:hover {
+    transform: translateY(-6px);
+    border-color: var(--neon-violet);
+    box-shadow: 0 15px 30px rgba(139, 92, 246, 0.25);
+  }
+  .ig-profile-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .ig-profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(220, 39, 67, 0.3);
+  }
+  .ig-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--grey);
+  }
+  .ig-profile-details h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ig-profile-details h3 i {
+    color: #3897f0;
+    font-size: 1.1rem;
+  }
+  .ig-profile-details p {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+  .ig-profile-details .ig-stats {
+    display: flex;
+    gap: 20px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+  }
+  .ig-profile-details .ig-stats span strong {
+    color: var(--white);
+  }
+  .ig-follow-btn {
+    background: linear-gradient(45deg, #f09433, #bc1888);
+    color: var(--white);
+    border: none;
+    padding: 12px 30px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: none;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    box-shadow: 0 4px 15px rgba(220, 39, 67, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .ig-follow-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 39, 67, 0.5);
+  }
+  
+  /* IG Grid Mockup */
+  .ig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .ig-card {
+    background: var(--grey);
+    border: 1px solid rgba(255,255,255,0.06);
+    aspect-ratio: 1/1;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s;
+  }
+  .ig-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--neon-violet);
+    box-shadow: 0 15px 30px rgba(139, 92, 246, 0.2);
+  }
+  .ig-media-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #100a1c 0%, #1e0b3c 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .ig-card:hover .ig-media-placeholder {
+    transform: scale(1.05);
+  }
+  .ig-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+  }
+  .ig-card:hover .ig-card-img {
+    opacity: 0.5;
+  }
+  .ig-media-placeholder i.media-type-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: rgba(255,255,255,0.7);
+    font-size: 1.1rem;
+    z-index: 2;
+  }
+  .ig-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 2, 10, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 3;
+    padding: 20px;
+  }
+  .ig-card:hover .ig-overlay {
+    opacity: 1;
+  }
+  .ig-overlay-stats {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .ig-overlay-stats span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--white);
+    cursor: none;
+    transition: color 0.2s;
+  }
+  .ig-overlay-stats span:first-child:hover {
+    color: #ff304f;
+  }
+  .ig-caption {
+    font-size: 0.85rem;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.5;
+    font-weight: 300;
+    max-width: 90%;
+  }
+
+  /* Heart Bubble Animation */
+  .heart-bubble {
+    position: absolute;
+    color: #ff304f;
+    font-size: 1.8rem;
+    pointer-events: none;
+    z-index: 100;
+    animation: popHeart 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    text-shadow: 0 0 10px rgba(255, 48, 79, 0.6);
+  }
+  @keyframes popHeart {
+    0% { transform: scale(0.3) rotate(0deg); opacity: 0; }
+    30% { transform: scale(1.2) rotate(-15deg); opacity: 1; }
+    80% { opacity: 0.9; }
+    100% { transform: translateY(-80px) scale(0.8) rotate(15deg); opacity: 0; }
+  }
+
+  /* AMBIENT BACKGROUND PARTICLES */
+  .ambient-particle-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .ambient-bubble {
+    position: absolute;
+    background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatBubble 12s linear infinite;
+  }
+  @keyframes floatBubble {
+    0% { transform: translateY(105%) scale(0.8); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10%) scale(1.2); opacity: 0; }
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(139,92,246,0.25);
+    padding: 80px 80px 40px;
+    position: relative;
+    z-index: 2;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.8fr 0.9fr 0.9fr 1.4fr;
+    gap: 60px; margin-bottom: 60px;
+  }
+  .footer-brand .nav-logo-container { margin-bottom: 20px; }
+  .footer-brand p { color: var(--text); font-size: 0.95rem; line-height: 1.7; max-width: 300px; font-weight: 300; }
+  
+  .footer-col h5 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 3px; color: var(--neon-violet);
+    text-transform: uppercase; margin-bottom: 24px;
+    font-weight: 800;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a {
+    color: var(--text); text-decoration: none; font-size: 0.95rem;
+    transition: color 0.3s, padding-left 0.3s;
+    display: block;
+    font-weight: 300;
+    cursor: none;
+  }
+  .footer-col a:hover { color: var(--white); padding-left: 6px; }
+  
+  /* Newsletter widget */
+  .newsletter-desc {
+    color: var(--text); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; font-weight: 300;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 10px;
+    position: relative;
+  }
+  .newsletter-input {
+    flex: 1;
+    background: var(--grey);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-bottom: 2px solid rgba(139, 92, 246, 0.4);
+    color: var(--white);
+    padding: 12px 16px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .newsletter-input:focus {
+    border-color: var(--neon-violet);
+    background: rgba(139, 92, 246, 0.05);
+  }
+  .newsletter-submit {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: none;
+    clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+    transition: background 0.3s, transform 0.2s;
+  }
+  .newsletter-submit:hover {
+    background: var(--neon-violet);
+    transform: scale(1.05);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 30px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { color: rgba(220, 215, 236, 0.4); font-size: 0.85rem; font-weight: 300; }
+  .social-links { display: flex; gap: 14px; }
+  .social-link {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text); text-decoration: none; font-size: 1rem;
+    transition: border-color 0.3s, color 0.3s, background 0.3s, transform 0.3s;
+    clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+    cursor: none;
+  }
+  .social-link:hover { 
+    border-color: var(--neon-violet); 
+    color: var(--white); 
+    background: rgba(139,92,246,0.15); 
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  /* SCROLL REVEAL CLASSICS */
+  .reveal {
+    opacity: 0; transform: translateY(50px);
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  
+  .reveal-left { 
+    opacity: 0; transform: translateX(-50px); 
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); 
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  
+  .reveal-right { 
+    opacity: 0; transform: translateX(50px); 
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); 
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* Premium Staggered Text reveals inside active scroll-reveal parent elements */
+  .reveal .section-label,
+  .reveal-left .section-label,
+  .reveal-right .section-label,
+  .reveal .section-title,
+  .reveal-left .section-title,
+  .reveal-right .section-title,
+  .reveal p,
+  .reveal-left p,
+  .reveal-right p,
+  .reveal blockquote,
+  .reveal-left blockquote,
+  .reveal-right blockquote,
+  .reveal .btn-primary,
+  .reveal-left .btn-primary,
+  .reveal-right .btn-primary,
+  .reveal .btn-outline,
+  .reveal-left .btn-outline,
+  .reveal-right .btn-outline {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Once visible, slide up smoothly and stagger their entries */
+  .visible .section-label {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+  }
+  .visible .section-title {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.22s;
+  }
+  .visible p {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.35s;
+  }
+  .visible blockquote {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.48s;
+  }
+  .visible .btn-primary, .visible .btn-outline {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.6s;
+  }
+
+  /* Stagger card reveals inside grids */
+  .reveal .feature-card,
+  .reveal .team-card,
+  .reveal .event-card,
+  .reveal-left .about-item,
+  .reveal .benefit-item,
+  .reveal-right .contact-detail {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Smooth child stagger transitions */
+  .visible .feature-card:nth-child(1),
+  .visible .team-card:nth-child(1),
+  .visible .event-card:nth-child(1),
+  .visible .about-item:nth-child(1),
+  .visible .benefit-item:nth-child(1),
+  .visible .contact-detail:nth-child(1) {
+    opacity: 1; transform: translateY(0); transition-delay: 0.15s;
+  }
+  .visible .feature-card:nth-child(2),
+  .visible .team-card:nth-child(2),
+  .visible .event-card:nth-child(2),
+  .visible .about-item:nth-child(2),
+  .visible .benefit-item:nth-child(2),
+  .visible .contact-detail:nth-child(2) {
+    opacity: 1; transform: translateY(0); transition-delay: 0.28s;
+  }
+  .visible .feature-card:nth-child(3),
+  .visible .team-card:nth-child(3),
+  .visible .event-card:nth-child(3),
+  .visible .about-item:nth-child(3),
+  .visible .benefit-item:nth-child(3),
+  .visible .contact-detail:nth-child(3) {
+    opacity: 1; transform: translateY(0); transition-delay: 0.4s;
+  }
+  .visible .feature-card:nth-child(4),
+  .visible .benefit-item:nth-child(4) {
+    opacity: 1; transform: translateY(0); transition-delay: 0.52s;
+  }
+  .visible .feature-card:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.65s; }
+  .visible .feature-card:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.78s; }
+
+  /* Scroll progress bar */
+  .scroll-progress {
+    position: fixed; top: 80px; left: 0; right: 0; z-index: 999;
+    height: 3px; background: rgba(255, 255, 255, 0.05);
+  }
+  .scroll-progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--red-light), var(--neon-violet));
+    width: 0%; transition: width 0.05s linear;
+    box-shadow: 0 0 10px var(--neon-violet);
+  }
+
+  /* MOBILE HAMBURGER AND OVERLAY */
+  .hamburger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: none;
+    z-index: 1002;
+  }
+  .hamburger-btn span {
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--white);
+    transition: transform 0.3s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.3s ease, background-color 0.3s ease;
+    border-radius: 2px;
+  }
+  .hamburger-btn.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+    background-color: var(--neon-violet);
+  }
+  .hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger-btn.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+    background-color: var(--neon-violet);
+  }
+
+  .mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 2, 10, 0.98);
+    backdrop-filter: blur(25px);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+    pointer-events: none;
+  }
+  .mobile-menu-overlay.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mobile-menu-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+  .mobile-menu-links a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(30px);
+    display: block;
+    cursor: none;
+  }
+  .mobile-menu-overlay.active .mobile-menu-links a {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s calc(0.08s * var(--idx)) forwards, transform 0.4s calc(0.08s * var(--idx)) forwards;
+  }
+  .mobile-menu-links a:hover {
+    color: var(--neon-violet);
+    transform: scale(1.08);
+  }
+
+  /* SUCCESS FORM POPUP MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 1, 6, 0.85);
+    backdrop-filter: blur(15px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal-card {
+    background: var(--grey);
+    border: 2px solid var(--neon-violet);
+    padding: 50px 40px;
+    width: 90%;
+    max-width: 460px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(139, 92, 246, 0.25);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    transform: scale(0.85) translateY(20px);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .modal-overlay.active .modal-card {
+    transform: scale(1) translateY(0);
+  }
+  .modal-icon-wrap {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(219, 70, 239, 0.15);
+    border: 2px solid var(--neon-violet);
+    color: var(--neon-violet);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto 30px;
+    text-shadow: 0 0 10px rgba(217, 70, 239, 0.5);
+    box-shadow: 0 0 20px rgba(217, 70, 239, 0.2);
+    animation: pulseCheck 2s infinite alternate;
+  }
+  @keyframes pulseCheck {
+    from { transform: scale(1); box-shadow: 0 0 10px rgba(217, 70, 239, 0.2); }
+    to { transform: scale(1.05); box-shadow: 0 0 25px rgba(217, 70, 239, 0.5); }
+  }
+  .modal-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+  .modal-card p {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-weight: 300;
+  }
+
+  /* PRELOADER STYLING */
+  .preloader {
+    position: fixed;
+    inset: 0;
+    background: #05020a;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s cubic-bezier(0.77, 0, 0.175, 1), transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    perspective: 1000px;
+  }
+  .preloader.loaded {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-100%);
+  }
+  .preloader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-style: preserve-3d;
+    animation: floatPreloader 4s ease-in-out infinite alternate;
+  }
+  @keyframes floatPreloader {
+    from { transform: translateY(0) rotateX(10deg); }
+    to { transform: translateY(-15px) rotateX(-10deg); }
+  }
+  .preloader-logo-wrap {
+    width: 170px;
+    height: 170px;
+    margin-bottom: 40px;
+    transform-style: preserve-3d;
+    animation: rotate3DLogo 6s linear infinite;
+  }
+  @keyframes rotate3DLogo {
+    from { transform: rotateY(0deg) rotateX(5deg); }
+    to { transform: rotateY(360deg) rotateX(5deg); }
+  }
+  .preloader-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.8));
+  }
+  .preloader-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    color: var(--white);
+    margin-bottom: 12px;
+    opacity: 0;
+    transform: translateZ(30px);
+    animation: fadeInTitle 1s 0.3s forwards;
+  }
+  .preloader-title span { color: var(--red-light); }
+  @keyframes fadeInTitle { to { opacity: 1; transform: translateZ(30px); } }
+  
+  .preloader-progress-container {
+    width: 260px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .preloader-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--red) 0%, var(--neon-violet) 100%);
+    box-shadow: 0 0 10px var(--red);
+    transition: width 0.1s ease;
+  }
+  .preloader-percent {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+
+  /* RESPONSIVE DESIGN */
+  @media (max-width: 1100px) {
+    nav { padding: 0 40px; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-content { padding: 80px 40px; text-align: center; align-items: center; }
+    .hero-desc { max-width: 600px; }
+    .hero-image-side { display: none; }
+    .hero-stats { position: relative; width: 100%; border-left: none; border-right: none; }
+    #about, #mission, #contact, #kickflix, #instagram-feed, #testimonials, #faq { grid-template-columns: 1fr; padding: 100px 40px; }
+    .about-visual { order: 2; }
+    .about-content { order: 1; }
+    .mission-visual { display: none; }
+    .hub-layout { grid-template-columns: 1fr; }
+    .dashboard-display { grid-template-columns: 1fr; padding: 30px; }
+    .dashboard-chart-side { margin-top: 40px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .ig-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger-btn { display: flex; } /* Show Hamburger */
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .benefits-layout { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 24px; }
+    .nav-cta { display: none; } /* Hide Nav CTA on small screens */
+    #hero { padding-top: 60px; }
+    .hero-content { padding: 60px 20px; }
+    .hero-title { font-size: clamp(3rem, 12vw, 4.2rem); }
+    .hero-stats { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(139,92,246,0.15); }
+    .stat-item:last-child { border-bottom: none; }
+    #trusted { padding: 30px 24px; gap: 30px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .dashboard-display { padding: 24px; }
+    .dashboard-player-name { font-size: 2.4rem; }
+    .contact-form-container { padding: 30px 20px; }
+    footer { padding: 60px 24px 30px; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+    .ig-grid { grid-template-columns: 1fr; }
+    .ig-header-profile { flex-direction: column; text-align: center; gap: 24px; padding: 24px 20px; }
+    .ig-profile-left { flex-direction: column; text-align: center; }
+  }
+
+  /* =========================================================================
+     CUSTOM ENHANCEMENTS — $10,000 UI/UX DESIGN SYSTEM
+     ========================================================================= */
+
+  /* Testimonials Slider styling */
+  #testimonials {
+    padding: 140px 80px;
+    background: transparent;
+    border-top: 1px solid rgba(139,92,246,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials-container {
+    max-width: 1000px;
+    margin: 60px auto 0;
+    position: relative;
+  }
+  .testimonials-wrapper {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    min-height: 380px;
+  }
+  .testimonials-track {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    width: 100%;
+  }
+  .testimonial-slide {
+    min-width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+  }
+  .testimonial-card-premium {
+    background: rgba(19, 15, 36, 0.55);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 24px;
+    padding: 50px;
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(167, 139, 250, 0.04);
+    transition: border-color 0.4s, box-shadow 0.4s;
+  }
+  .testimonial-card-premium:hover {
+    border-color: var(--neon-violet);
+    box-shadow: 0 30px 70px rgba(217, 70, 239, 0.15), inset 0 0 40px rgba(217, 70, 239, 0.05);
+  }
+  .testimonial-card-premium::before {
+    content: '\201C';
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    font-size: 8rem;
+    font-family: serif;
+    color: rgba(167, 139, 250, 0.08);
+    line-height: 1;
+  }
+  .testimonial-quote {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--white);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+  }
+  .testimonial-author-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(167, 139, 250, 0.15);
+    padding-top: 24px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .author-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .author-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--neon-violet));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--white);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+    font-family: 'Bebas Neue', sans-serif;
+  }
+  .author-name-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .author-role-tag {
+    font-size: 0.85rem;
+    color: var(--red-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .author-stats-badge {
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    padding: 8px 18px;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: var(--neon-blue);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .testimonial-nav-btns {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+  }
+  .testimonial-btn-arrow {
+    background: transparent;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    color: var(--white);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: none;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  }
+  .testimonial-btn-arrow:hover {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: var(--neon-violet);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+    transform: scale(1.08);
+    color: var(--neon-violet);
+  }
+
+  /* FAQ Accordion Section Styling */
+  #faq {
+    padding: 140px 80px;
+    background: transparent;
+    border-top: 1px solid rgba(139,92,246,0.15);
+    position: relative;
+  }
+  .faq-container {
+    max-width: 850px;
+    margin: 60px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .faq-item-premium {
+    background: rgba(19, 15, 36, 0.55);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(167, 139, 250, 0.15);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: border-color 0.4s, box-shadow 0.4s;
+    overflow: hidden;
+  }
+  .faq-item-premium:hover, .faq-item-premium.active {
+    border-color: var(--neon-violet);
+    box-shadow: 0 10px 30px rgba(217, 70, 239, 0.1), inset 0 0 20px rgba(217, 70, 239, 0.02);
+  }
+  .faq-trigger-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 24px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    cursor: none;
+    color: var(--white);
+    transition: background 0.3s;
+  }
+  .faq-trigger-btn:hover {
+    background: rgba(139, 92, 246, 0.03);
+  }
+  .faq-question-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .faq-icon-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s, border-color 0.3s, color 0.3s;
+    color: var(--text);
+  }
+  .faq-item-premium.active .faq-icon-arrow {
+    transform: rotate(180deg);
+    background: var(--neon-violet);
+    border-color: var(--neon-violet);
+    color: var(--white);
+    box-shadow: 0 0 10px var(--neon-violet);
+  }
+  .faq-content-wrap {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .faq-answer-text {
+    padding: 0 30px 24px;
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  /* Micro-animations and CSS variables update */
+  .prospect-selector-card, .btn-primary, .btn-outline, .btn-tab, .contact-detail, .ig-card, .event-card, .feature-card, .team-card {
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* 3D perspective setup on body for parent containers */
+  .reveal, .reveal-left, .reveal-right {
+    perspective: 1200px;
+  }
+
+  /* Radial mouse glow trail effect for buttons */
+  .btn-primary, .btn-outline, .form-submit {
+    --x: 50%;
+    --y: 50%;
+  }
+  .btn-primary:hover, .btn-outline:hover, .form-submit:hover {
+    background-image: radial-gradient(circle 100px at var(--x) var(--y), rgba(217, 70, 239, 0.25), transparent);
+  }
+
+  /* Active states on cards under tilt */
+  .feature-card, .team-card, .event-card, .ig-card, .testimonial-card-premium {
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+  }
+  .feature-card *, .team-card *, .event-card *, .ig-card *, .testimonial-card-premium * {
+    transform: translateZ(20px);
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-3d-container" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0.35; display: flex; justify-content: center; align-items: center;">
+  <canvas id="heroCanvas3D" style="width: 100%; height: 100%;"></canvas>
+</div>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-content">
+    <div class="preloader-logo-wrap">
+      <img src="logo_processed.png" alt="Endorse Football" class="preloader-logo-img">
+    </div>
+    <div class="preloader-progress-container">
+      <div class="preloader-progress-bar" id="preloaderBar"></div>
+    </div>
+    <div class="preloader-percent" id="preloaderPercent">0%</div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress">
+  <div class="scroll-progress-fill" id="scrollProgress"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo-container" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})">
+    <img src="logo_processed.png" alt="Endorse Football" class="brand-logo-img">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about" class="nav-link-item">Why Us</a></li>
+    <li><a href="#scouting-hub" class="nav-link-item">Events</a></li>
+    <li><a href="#kickflix" class="nav-link-item">KickFlix</a></li>
+    <li><a href="#features" class="nav-link-item">Ecosystem</a></li>
+    <li><a href="#instagram-feed" class="nav-link-item">Community</a></li>
+  </ul>
+  <div style="display:flex; gap:12px; align-items:center;">
+    <a href="https://chat.whatsapp.com/CNw4HiQEtDc3uQSNmY2r6k" target="_blank" class="nav-cta whatsapp-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; padding:0; font-size:1.65rem;" aria-label="Join WhatsApp Group"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://www.instagram.com/endorsefootball/" target="_blank" class="nav-cta instagram-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; padding:0; font-size:1.65rem;" aria-label="Follow Us on Instagram"><i class="fa-brands fa-instagram"></i></a>
+  </div>
+  
+  <!-- MOBILE HAMBURGER BUTTON -->
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+  <ul class="mobile-menu-links">
+    <li><a href="#about" style="--idx: 1;">Why Us</a></li>
+    <li><a href="#scouting-hub" style="--idx: 2;">Events</a></li>
+    <li><a href="#kickflix" style="--idx: 3;">KickFlix</a></li>
+    <li><a href="#features" style="--idx: 4;">Ecosystem</a></li>
+    <li><a href="#instagram-feed" style="--idx: 5;">Community</a></li>
+    <li><a href="#contact" style="--idx: 6;" class="mobile-menu-cta">Contact</a></li>
+  </ul>
+</div>
+
+<!-- SUCCESS MODAL POPUP -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-card">
+    <div class="modal-icon-wrap">
+      <i class="fa-solid fa-ranking-star"></i>
+    </div>
+    <h3>Welcome to the Pitch!</h3>
+    <p>Your request has been received successfully! Our squad coordinators will get in touch with you within 24 hours with details on upcoming weekly pay-and-play matches, tournament slots, and arena schedules. See you on the turf!</p>
+    <button class="btn-primary" onclick="closeModal()"><span>Acknowledge</span></button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-number">7</div>
+
+  <div class="hero-content">
+    <div class="hero-tag">⚽ Hyderabad's Premium Grassroots Football Ecosystem</div>
+    <h1 class="hero-title">
+      <span class="line-white">ENDORSE</span>
+      <span class="line-red">FOOTBALL</span>
+      <span class="line-white">COMMUNITY</span>
+    </h1>
+    <p class="hero-desc">Welcome to Hyderabad's fastest-growing football community — a place where passion for the game brings together players, fans, families, and competitors from across the city. Building one of Hyderabad's most active football environments, both on and off the pitch.</p>
+    <div class="hero-btns">
+      <a href="https://chat.whatsapp.com/CNw4HiQEtDc3uQSNmY2r6k" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px;">
+        <i class="fa-brands fa-whatsapp"></i> <span>Join WhatsApp Group</span>
+      </a>
+      <a href="#about" class="btn-outline">Discover More</a>
+    </div>
+  </div>
+
+  <div class="hero-image-side">
+    <!-- Centered spacing so the global background sphere sits perfectly between columns -->
+  </div>
+
+  <!-- Stats -->
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num count-up" id="statMembers" data-target="400">0</div>
+      <div class="stat-label">Active Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num count-up" id="statPlays" data-target="60">0</div>
+      <div class="stat-label">Weekly Pay & Plays</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num count-up" id="statTournaments" data-target="25">0</div>
+      <div class="stat-label">Tournaments Hosted</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED BY -->
+<section id="trusted">
+  <div class="trusted-label">Arena Venues</div>
+  <div class="trusted-marquee-container">
+    <div class="trusted-logos">
+      <div class="trusted-logo"><i class="fa-solid fa-shield-halved"></i> Olympians Arena</div>
+      <div class="trusted-logo"><i class="fa-solid fa-burst"></i> Secunderabad FC</div>
+      <div class="trusted-logo"><i class="fa-solid fa-crown"></i> Gachibowli United</div>
+      <div class="trusted-logo"><i class="fa-solid fa-trophy"></i> Madhapur FC</div>
+      <div class="trusted-logo"><i class="fa-solid fa-bolt"></i> Jubilee Hills FC</div>
+      <div class="trusted-logo"><i class="fa-solid fa-star"></i> Begumpet Strikers</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="trusted-logo"><i class="fa-solid fa-shield-halved"></i> Olympians Arena</div>
+      <div class="trusted-logo"><i class="fa-solid fa-burst"></i> Secunderabad FC</div>
+      <div class="trusted-logo"><i class="fa-solid fa-crown"></i> Gachibowli United</div>
+      <div class="trusted-logo"><i class="fa-solid fa-trophy"></i> Madhapur FC</div>
+      <div class="trusted-logo"><i class="fa-solid fa-bolt"></i> Jubilee Hills FC</div>
+      <div class="trusted-logo"><i class="fa-solid fa-star"></i> Begumpet Strikers</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal-left">
+    <div class="about-card">
+      <div class="about-card-num">01</div>
+      <div class="about-items">
+        <div class="about-item">
+          <div class="about-item-num">01</div>
+          <div class="about-item-text">
+            <h4>Weekly Pay-and-Play</h4>
+            <p>Well-organized sessions across Hyderabad with balanced teams, giving everyone premium game time.</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-item-num">02</div>
+          <div class="about-item-text">
+            <h4>Casual & Pro Tournaments</h4>
+            <p>Low-pressure fun cups to high-intensity competitive tournaments with exciting rewards.</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-item-num">03</div>
+          <div class="about-item-text">
+            <h4>Community & Gaming Events</h4>
+            <p>Family-friendly food festivals, interactive mini-games, and competitive e-football leagues.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-content reveal-right">
+    <div class="section-label">More Than A Community</div>
+    <h2 class="section-title">WELCOME <span>TO THE PITCH</span></h2>
+    <p class="about-desc">What started as a group of football lovers organizing weekly games has now grown into a thriving 400+ member community built around one simple idea: Football should be accessible, competitive, exciting, and welcoming for everyone. Whether you play casually or competitively, our sessions are built to give every player meaningful game time and a great atmosphere.</p>
+    <blockquote class="about-quote">
+      "Football creates friendships, improves fitness, builds confidence, and brings people from different backgrounds together through a shared love for the game."
+    </blockquote>
+    <a href="https://chat.whatsapp.com/CNw4HiQEtDc3uQSNmY2r6k" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px;">
+      <i class="fa-brands fa-whatsapp"></i> <span>Join The Community</span>
+    </a>
+  </div>
+</section>
+
+<!-- COMMUNITY EVENTS HUB -->
+<section id="scouting-hub">
+  <div class="hub-header reveal">
+    <div class="section-label">Community Action</div>
+    <h2 class="section-title">OUR <span>EVENTS</span></h2>
+  </div>
+  
+  <div class="events-tabs-container reveal">
+    <button class="btn-tab active" id="btnEventsFuture" onclick="switchEventsTab('future')">Upcoming Events</button>
+    <button class="btn-tab" id="btnEventsPast" onclick="switchEventsTab('past')">Past Events</button>
+  </div>
+
+  <!-- UPCOMING EVENTS GRID -->
+  <div class="events-grid reveal" id="eventsGridFuture">
+    <!-- Event 1 -->
+    <div class="event-card">
+      <div class="event-img-wrap">
+        <img src="hyderabad_football_match.png" alt="Hyderabad Grassroots League" class="event-img">
+        <div class="event-tag">7v7 Tournament</div>
+      </div>
+      <div class="event-details">
+        <div>
+          <div class="event-meta">
+            <span><i class="fa-solid fa-calendar-days"></i> Starts June 12, 2026</span>
+            <span><i class="fa-solid fa-map-pin"></i> Olympians Arena</span>
+          </div>
+          <h3 class="event-title">Hyderabad Grassroots League (S3)</h3>
+          <p class="event-desc">The biggest grassroots league in Hyderabad is back. 16 teams, structured weekend fixtures, professional referees, live streaming, and massive prizes. Register your squad now!</p>
+        </div>
+        <div>
+          <a href="https://chat.whatsapp.com/CNw4HiQEtDc3uQSNmY2r6k" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px;">
+            <i class="fa-brands fa-whatsapp"></i> <span>Register Squad</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event 2 -->
+    <div class="event-card">
+      <div class="event-img-wrap">
+        <img src="kickflix_foot_volley.png" alt="KickFlix Foot-Volley Arena Cup" class="event-img">
+        <div class="event-tag">2v2 Skills</div>
+      </div>
+      <div class="event-details">
+        <div>
+          <div class="event-meta">
+            <span><i class="fa-solid fa-calendar-days"></i> June 28, 2026</span>
+            <span><i class="fa-solid fa-map-pin"></i> Olympians Arena</span>
+          </div>
+          <h3 class="event-title">KickFlix Foot-Volley Arena Cup</h3>
+          <p class="event-desc">Bring your extreme agility and clinical touches. A high-speed, skill-first 2v2 foot-volleyball style tournament with live spectator zones and high-energy music. Limited slots!</p>
+        </div>
+        <div>
+          <a href="https://chat.whatsapp.com/CNw4HiQEtDc3uQSNmY2r6k" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px;">
+            <i class="fa-brands fa-whatsapp"></i> <span>Register Now</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAST EVENTS GRID -->
+  <div class="events-grid reveal" id="eventsGridPast" style="display:none;">
+    <!-- Event 1 -->
+    <div class="event-card">
+      <div class="event-img-wrap">
+        <img src="hyderabad_football_match.png" alt="Ramadan Midnight Cup" class="event-img">
+        <div class="event-tag">Midnight 5v5</div>
+      </div>
+      <div class="event-details">
+        <div>
+          <div class="event-meta">
+            <span><i class="fa-solid fa-calendar-days"></i> April 2026</span>
+            <span><i class="fa-solid fa-map-pin"></i> Olympians Arena</span>
+          </div>
+          <h3 class="event-title">Ramadan Midnight Cup 2026</h3>
+          <p class="event-desc">An electric 5v5 floodlit tournament played across multiple nights. The atmosphere was incredible with over 20+ teams competing and a crowd cheering until sunrise.</p>
+        </div>
+        <div>
+          <a href="https://www.instagram.com/endorsefootball/" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px; background:linear-gradient(45deg, #f09433, #bc1888); box-shadow:0 4px 15px rgba(220, 39, 67, 0.3);">
+            <i class="fa-brands fa-instagram"></i> <span>View Gallery</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event 2 -->
+    <div class="event-card">
+      <div class="event-img-wrap">
+        <img src="football_tournament_trophy.png" alt="Grassroots Championship Trophy" class="event-img">
+        <div class="event-tag">Championship</div>
+      </div>
+      <div class="event-details">
+        <div>
+          <div class="event-meta">
+            <span><i class="fa-solid fa-calendar-days"></i> February 2026</span>
+            <span><i class="fa-solid fa-map-pin"></i> Secunderabad FC Turf</span>
+          </div>
+          <h3 class="event-title">Grassroots Championship Cup</h3>
+          <p class="event-desc">Our premier grassroots cup celebrating raw local talent. Team Olympians claimed the trophy in a nail-biting penalty shootout. A fantastic tournament for Hyderabad's grassroots scene!</p>
+        </div>
+        <div>
+          <a href="https://www.instagram.com/endorsefootball/" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px; background:linear-gradient(45deg, #f09433, #bc1888); box-shadow:0 4px 15px rgba(220, 39, 67, 0.3);">
+            <i class="fa-brands fa-instagram"></i> <span>View Highlights</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KICKFLIX INTERACTIVE ARENA -->
+<section id="kickflix">
+  <div class="ambient-particle-container" id="kickflixParticles"></div>
+  
+  <div class="kickflix-content reveal-left">
+    <div class="section-label">Premium Partnership</div>
+    <h2 class="section-title">OLYMPIANS ARENA & <span style="color:var(--neon-blue)">KICKFLIX</span></h2>
+    <p class="about-desc">We are proud to partner with Olympians Arena, one of Hyderabad’s premium multi-sport facilities, to deliver superior turf quality, high-intensity play-and-play matches, and state-of-the-art sports infrastructure.</p>
+    
+    <div class="kickflix-features">
+      <div class="kickflix-feature">
+        <div class="kickflix-feature-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="kickflix-feature-text"><strong>Fast-Paced 2v2 Format:</strong> Fast matches inspired by the speed and dexterity of foot volleyball.</div>
+      </div>
+      <div class="kickflix-feature">
+        <div class="kickflix-feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div class="kickflix-feature-text"><strong>Skill-Based Gameplay:</strong> Promotes extreme creativity, sharp technical control, and visual flair on the ball.</div>
+      </div>
+      <div class="kickflix-feature">
+        <div class="kickflix-feature-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="kickflix-feature-text"><strong>Unique Spectator Experience:</strong> An electric and exciting environment built for players and supporters alike.</div>
+      </div>
+    </div>
+    
+    <blockquote class="about-quote" style="border-left-color: var(--neon-blue);">
+      "KickFlix represents our commitment to constantly evolving football entertainment and creating modern grassroots formats in Hyderabad."
+    </blockquote>
+    <a href="#contact" class="btn-primary" style="box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3); background: var(--neon-blue); color: var(--black);"><span>Book Arena Game</span></a>
+  </div>
+
+  <div class="kickflix-simulator reveal-right">
+    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; margin-bottom: 20px; letter-spacing: 1px; color: var(--white); display: flex; align-items: center; gap: 10px;">
+      <i class="fa-solid fa-gamepad" style="color:var(--neon-blue)"></i> KICKFLIX ARENA SIMULATOR
+    </h3>
+    <div class="simulator-canvas-container">
+      <svg class="simulator-canvas" id="kickflixSvg" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Grid Field Lines -->
+        <line x1="50" y1="260" x2="550" y2="260" stroke="rgba(255,255,255,0.15)" stroke-width="3" />
+        <!-- net in center -->
+        <line x1="300" y1="260" x2="300" y2="120" stroke="rgba(6, 182, 212, 0.6)" stroke-width="4" stroke-dasharray="2,2" class="simulator-net" />
+        <rect x="290" y="115" width="20" height="10" fill="var(--neon-blue)" rx="2" class="simulator-net-cap" />
+        
+        <!-- Team Left (Team Endorse) -->
+        <circle cx="150" cy="220" r="16" fill="rgba(139, 92, 246, 0.2)" stroke="var(--red-light)" stroke-width="2" id="playerLeft" />
+        <text x="150" y="248" font-family="'Barlow Condensed', sans-serif" font-size="11" fill="var(--white)" text-anchor="middle" font-weight="700">TEAM ENDORSE</text>
+        
+        <!-- Team Right (Opponents) -->
+        <circle cx="450" cy="220" r="16" fill="rgba(6, 182, 212, 0.2)" stroke="var(--neon-blue)" stroke-width="2" id="playerRight" />
+        <text x="450" y="248" font-family="'Barlow Condensed', sans-serif" font-size="11" fill="var(--white)" text-anchor="middle" font-weight="700">OLYMPIANS SELECTION</text>
+
+        <!-- Soccer Ball trajectory path -->
+        <path d="M 150 210 Q 300 50 450 210" fill="none" stroke="rgba(255,255,255,0.05)" stroke-dasharray="5,5" stroke-width="2" id="trajectoryLine" />
+        
+        <!-- Soccer ball with glowing aura -->
+        <g id="soccerBall" transform="translate(150, 210)">
+          <circle cx="0" cy="0" r="9" fill="var(--white)" filter="drop-shadow(0 0 8px rgba(6, 182, 212, 0.8))" />
+          <circle cx="0" cy="0" r="7" fill="none" stroke="var(--black)" stroke-width="1.5" />
+          <path d="M-4 -4 L4 4 M-4 4 L4 -4" stroke="var(--black)" stroke-width="1" />
+        </g>
+      </svg>
+    </div>
+    
+    <div class="simulator-btn-container">
+      <button class="btn-sim active" id="btnSimVolley" onclick="triggerPass('volley')">Volley Pass</button>
+      <button class="btn-sim" id="btnSimHeader" onclick="triggerPass('header')">Header Attack</button>
+      <button class="btn-sim" id="btnSimChest" onclick="triggerPass('chest')">Chest Control</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-header reveal">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">KEY <span>FEATURES</span></h2>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+      <div class="feature-title">Weekly Pay-and-Play</div>
+      <p class="feature-desc">Stress-free, balanced match setups every week without the hassle of organizing pitches, teams, or slots.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-trophy"></i></div>
+      <div class="feature-title">Casual Tournaments</div>
+      <p class="feature-desc">Knockout matches focused on sportsmanship, fun, and building team chemistry without pro pressure.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-crown"></i></div>
+      <div class="feature-title">Competitive Leagues</div>
+      <p class="feature-desc">High-intensity leagues with structured fixtures, professional refereeing, and major rewards.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-gamepad"></i></div>
+      <div class="feature-title">E-Football Tournaments</div>
+      <p class="feature-desc">Head-to-head console matches and online community leagues connecting gamers off the field.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-circle-play"></i></div>
+      <div class="feature-title">Innovative Formats</div>
+      <p class="feature-desc">Access to cutting-edge rules like 2v2 KickFlix that prioritize technical flair and skills.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+      <div class="feature-title">Community Impact</div>
+      <p class="feature-desc">Charity tournaments and sports-with-purpose games contributing to meaningful causes in Hyderabad.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BIG STATEMENT -->
+<section id="statement">
+  <div class="statement-text reveal">
+    BUILDING HYDERABAD'S<br>
+    <span>ACTIVE FOOTBALL ECOSYSTEM</span><br>
+    ON AND OFF THE PITCH
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="team-header reveal">
+    <div class="section-label">Meet The Squad</div>
+    <h2 class="section-title">OUR <span>TEAM</span></h2>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal" style="transition-delay:0.1s">
+      <div class="team-img-placeholder">
+        <i class="fa-solid fa-user-tie team-avatar-icon"></i>
+      </div>
+      <div class="team-info">
+        <div class="team-name">VIKRAM REDDY</div>
+        <div class="team-role">Founder & League Lead</div>
+      </div>
+    </div>
+    <div class="team-card reveal" style="transition-delay:0.2s">
+      <div class="team-img-placeholder">
+        <i class="fa-solid fa-person-running team-avatar-icon"></i>
+      </div>
+      <div class="team-info">
+        <div class="team-name">ADNAN KHAN</div>
+        <div class="team-role">Head Coach & Team Captain</div>
+      </div>
+    </div>
+    <div class="team-card reveal" style="transition-delay:0.3s">
+      <div class="team-img-placeholder">
+        <i class="fa-solid fa-binoculars team-avatar-icon"></i>
+      </div>
+      <div class="team-info">
+        <div class="team-name">RAHUL NAIDU</div>
+        <div class="team-role">Community Roster Lead</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="mission-content reveal-left">
+    <div class="section-label">Our Roots</div>
+    <h2 class="section-title">OUR MISSION</h2>
+    <div class="mission-story-wrapper">
+      <div class="mission-story-tag">Grassroots Growth</div>
+      <div class="mission-story">
+        <p>Endorse Football started in Hyderabad with just a small, tight-knit group of football lovers organizing weekly games on weekends. We had a simple desire: to play football without the exhausting logistical nightmare of booking venues or coordinating schedules.</p>
+        <p>The response from Hyderabad’s players was explosive. Within months, that casual group grew into a passionate community of 400+ active members representing all backgrounds—beginners, working professionals, and competitive squads.</p>
+        <p>Today, we believe football is more than a sport: it creates friendships, builds confidence, and fosters a positive community culture across Hyderabad. See you on the pitch!</p>
+      </div>
+    </div>
+    <div style="margin-top:36px">
+      <a href="https://chat.whatsapp.com/CNw4HiQEtDc3uQSNmY2r6k" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px;">
+        <i class="fa-brands fa-whatsapp"></i> <span>Join The Pitch</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="mission-visual reveal-right">
+    <div class="holo-football-container">
+      <svg viewBox="0 0 400 400" class="holo-football-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Sphere Radial Shading -->
+          <radialGradient id="holoBallGrad" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#d946ef" stop-opacity="0.8"/>
+            <stop offset="40%" stop-color="#8b5cf6" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#0a0518" stop-opacity="0.9"/>
+          </radialGradient>
+
+          <!-- Glowing Filters -->
+          <filter id="neonGlowPurple" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="neonGlowCyan" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          
+          <!-- Hologram Dotted Pattern -->
+          <pattern id="holoGridPattern" width="4" height="4" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.8" fill="rgba(167, 139, 250, 0.45)" />
+          </pattern>
+        </defs>
+
+        <!-- Glowing Aura Outer Rings -->
+        <circle cx="200" cy="200" r="140" fill="none" stroke="rgba(139,92,246,0.15)" stroke-width="1.5" stroke-dasharray="8,6" class="holo-orbit-1" />
+        <circle cx="200" cy="200" r="125" fill="none" stroke="rgba(217,70,239,0.25)" stroke-width="2" stroke-dasharray="40,120" class="holo-orbit-2" filter="url(#neonGlowPurple)" />
+        <circle cx="200" cy="200" r="115" fill="none" stroke="rgba(6,182,212,0.3)" stroke-width="1" stroke-dasharray="100,30" class="holo-orbit-3" filter="url(#neonGlowCyan)" />
+
+        <!-- Connector Lines to HUD Cards -->
+        <!-- Top Left Connection -->
+        <path d="M 140 140 L 70 80 L 30 80" fill="none" stroke="rgba(139,92,246,0.5)" stroke-width="1.5" stroke-dasharray="3,3" />
+        <circle cx="140" cy="140" r="3" fill="var(--neon-violet)" filter="url(#neonGlowPurple)" />
+        <circle cx="30" cy="80" r="3" fill="var(--neon-violet)" filter="url(#neonGlowPurple)" />
+
+        <!-- Top Right Connection -->
+        <path d="M 260 140 L 320 80 L 360 80" fill="none" stroke="rgba(6,182,212,0.5)" stroke-width="1.5" stroke-dasharray="3,3" />
+        <circle cx="260" cy="140" r="3" fill="var(--neon-blue)" filter="url(#neonGlowCyan)" />
+        <circle cx="360" cy="80" r="3" fill="var(--neon-blue)" filter="url(#neonGlowCyan)" />
+
+        <!-- Bottom Center Connection for Tactical Field Blueprint -->
+        <path d="M 200 285 L 200 335" fill="none" stroke="rgba(167,139,250,0.5)" stroke-width="1.5" stroke-dasharray="3,3" />
+        <circle cx="200" cy="285" r="3" fill="var(--neon-violet)" filter="url(#neonGlowPurple)" />
+        <circle cx="200" cy="335" r="3" fill="var(--neon-violet)" filter="url(#neonGlowPurple)" />
+
+        <!-- Bottom Left Connection -->
+        <path d="M 130 260 L 70 320 L 30 320" fill="none" stroke="rgba(6,182,212,0.5)" stroke-width="1.5" stroke-dasharray="3,3" />
+        <circle cx="130" cy="260" r="3" fill="var(--neon-blue)" filter="url(#neonGlowCyan)" />
+        <circle cx="30" cy="320" r="3" fill="var(--neon-blue)" filter="url(#neonGlowCyan)" />
+
+        <!-- Bottom Right Connection -->
+        <path d="M 270 260 L 330 320 L 360 320" fill="none" stroke="rgba(139,92,246,0.5)" stroke-width="1.5" stroke-dasharray="3,3" />
+        <circle cx="270" cy="260" r="3" fill="var(--neon-violet)" filter="url(#neonGlowPurple)" />
+        <circle cx="360" cy="320" r="3" fill="var(--neon-violet)" filter="url(#neonGlowPurple)" />
+
+        <!-- Coordinates Text readouts inside the hologram space -->
+        <text x="105" y="105" font-family="'Courier New', Courier, monospace" font-size="6.5" fill="rgba(34,211,242,0.65)" font-weight="bold">LAT: 17.3850 N</text>
+        <text x="215" y="295" font-family="'Courier New', Courier, monospace" font-size="6.5" fill="rgba(217,70,239,0.65)" font-weight="bold">LONG: 78.4867 E</text>
+        <text x="235" y="105" font-family="'Courier New', Courier, monospace" font-size="6.5" fill="rgba(139,92,246,0.5)">ALT: 542M</text>
+        <text x="100" y="295" font-family="'Courier New', Courier, monospace" font-size="6.5" fill="rgba(6,182,212,0.5)">SCAN: PASS</text>
+
+        <!-- The Spherical Football Group (Spinning on hover or slow continuous rotation) -->
+        <g class="holo-ball-sphere">
+          <!-- Main Spherical Surface -->
+          <circle cx="200" cy="200" r="85" fill="url(#holoBallGrad)" stroke="rgba(167, 139, 250, 0.4)" stroke-width="2" filter="url(#neonGlowPurple)" />
+          
+          <!-- Soccer Pentagons & Hexagons Panels (Glowing Hologram vector lines) -->
+          <!-- Center Pentagon -->
+          <polygon points="200,165 225,183 215,213 185,213 175,183" fill="none" stroke="rgba(217, 70, 239, 0.7)" stroke-width="2" filter="url(#neonGlowPurple)" />
+          
+          <!-- Outer Hexagons lines -->
+          <!-- Top hex extension -->
+          <line x1="200" y1="165" x2="200" y2="135" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <line x1="200" y1="135" x2="225" y2="120" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <line x1="200" y1="135" x2="175" y2="120" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          
+          <!-- Top-Right hex extension -->
+          <line x1="225" y1="183" x2="252" y2="175" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <line x1="252" y1="175" x2="265" y2="195" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <line x1="252" y1="175" x2="260" y2="145" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          
+          <!-- Bottom-Right hex extension -->
+          <line x1="215" y1="213" x2="235" y2="235" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <line x1="235" y1="235" x2="260" y2="230" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <line x1="235" y1="235" x2="225" y2="265" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          
+          <!-- Bottom-Left hex extension -->
+          <line x1="185" y1="213" x2="165" y2="235" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <line x1="165" y1="235" x2="140" y2="230" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <line x1="165" y1="235" x2="175" y2="265" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          
+          <!-- Top-Left hex extension -->
+          <line x1="175" y1="183" x2="148" y2="175" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <line x1="148" y1="175" x2="135" y2="195" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <line x1="148" y1="175" x2="140" y2="145" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          
+          <!-- Curved boundary panel edges to simulate 3D curvature -->
+          <path d="M 225 120 A 85 85 0 0 1 260 145" fill="none" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <path d="M 260 230 A 85 85 0 0 1 225 265" fill="none" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <path d="M 175 265 A 85 85 0 0 1 140 230" fill="none" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+          <path d="M 140 145 A 85 85 0 0 1 175 120" fill="none" stroke="rgba(167, 139, 250, 0.6)" stroke-width="1.5" />
+
+          <!-- Dotted Grid Shader Overlay -->
+          <circle cx="200" cy="200" r="84" fill="url(#holoGridPattern)" opacity="0.3" pointer-events="none" />
+        </g>
+
+        <!-- Horizontal Scanning Laser Sweep Line -->
+        <line x1="110" y1="200" x2="290" y2="200" stroke="#22d3ee" stroke-width="1.5" class="holo-scan-line" filter="url(#neonGlowCyan)" />
+      </svg>
+    </div>
+
+    <!-- Float HUD Cards -->
+    <!-- Top Left: Tactics HUD -->
+    <div class="hud-panel hud-top-left">
+      <div class="hud-header"><span class="hud-blink"></span>TACTICS</div>
+      <div class="hud-content">
+        <div>FORMATION: 2-2 / 5v5</div>
+        <div>PLAYSTYLE: ULTRA-AGILE</div>
+        <div>FOCUS: RAPID TRANSITION</div>
+      </div>
+    </div>
+
+    <!-- Middle Left: Tactical Field Blueprint HUD Card -->
+    <div class="hud-field-blueprint">
+      <svg viewBox="0 0 100 120" style="width: 100%; height: auto;">
+        <!-- Field boundary -->
+        <rect x="5" y="5" width="90" height="110" fill="none" stroke="rgba(167, 139, 250, 0.45)" stroke-width="1.2" />
+        <rect x="8" y="8" width="84" height="104" fill="none" stroke="rgba(167, 139, 250, 0.15)" stroke-width="0.8" />
+        <!-- Midfield line & circle -->
+        <line x1="5" y1="60" x2="95" y2="60" stroke="rgba(167, 139, 250, 0.45)" stroke-width="1.2" />
+        <circle cx="50" cy="60" r="16" fill="none" stroke="rgba(167, 139, 250, 0.45)" stroke-width="1.2" />
+        <circle cx="50" cy="60" r="2" fill="var(--neon-blue)" />
+        <!-- Penalty areas -->
+        <rect x="25" y="5" width="50" height="20" fill="none" stroke="rgba(167, 139, 250, 0.45)" stroke-width="1.2" />
+        <rect x="25" y="95" width="50" height="20" fill="none" stroke="rgba(167, 139, 250, 0.45)" stroke-width="1.2" />
+        <!-- Penalty spots -->
+        <circle cx="50" cy="17" r="1.2" fill="var(--neon-violet)" />
+        <circle cx="50" cy="103" r="1.2" fill="var(--neon-violet)" />
+        <!-- Glowing players dots -->
+        <circle cx="50" cy="28" r="3" fill="#22d3ee" filter="url(#neonGlowCyan)" />
+        <circle cx="32" cy="50" r="3" fill="#22d3ee" filter="url(#neonGlowCyan)" />
+        <circle cx="68" cy="50" r="3" fill="#22d3ee" filter="url(#neonGlowCyan)" />
+        <circle cx="50" cy="92" r="3" fill="#d946ef" filter="url(#neonGlowPurple)" />
+        <circle cx="35" cy="72" r="3" fill="#d946ef" filter="url(#neonGlowPurple)" />
+        <circle cx="65" cy="72" r="3" fill="#d946ef" filter="url(#neonGlowPurple)" />
+      </svg>
+      <div style="font-family:'Barlow Condensed', sans-serif; font-size: 0.55rem; color:var(--text); text-align:center; font-weight:700; margin-top:5px; letter-spacing:0.5px;">TACTICAL PITCH</div>
+    </div>
+
+    <!-- Top Right: Workrate HUD -->
+    <div class="hud-panel hud-top-right">
+      <div class="hud-header">WORKRATE</div>
+      <div class="hud-content" style="overflow: hidden;">
+        <!-- Neon wireframe runner man -->
+        <svg viewBox="0 0 60 100" class="hud-runner-man" style="width: 32px; height: 60px; float: right; margin-left: 10px; opacity:0.8;">
+          <!-- Head -->
+          <circle cx="30" cy="15" r="5" fill="none" stroke="var(--neon-blue)" stroke-width="1.8" />
+          <!-- Torso -->
+          <line x1="30" y1="20" x2="30" y2="55" stroke="var(--neon-blue)" stroke-width="1.8" />
+          <!-- Arms -->
+          <polyline points="12,30 30,22 48,30" fill="none" stroke="var(--neon-blue)" stroke-width="1.8" stroke-linejoin="round" />
+          <!-- Legs (In action running pose!) -->
+          <polyline points="30,55 18,72 10,88" fill="none" stroke="var(--neon-blue)" stroke-width="1.8" stroke-linejoin="round" />
+          <polyline points="30,55 42,68 48,88" fill="none" stroke="var(--neon-blue)" stroke-width="1.8" stroke-linejoin="round" />
+          <!-- Glow dots joints -->
+          <circle cx="30" cy="20" r="1.5" fill="var(--white)" />
+          <circle cx="12" cy="30" r="1.5" fill="var(--white)" />
+          <circle cx="48" cy="30" r="1.5" fill="var(--white)" />
+          <circle cx="18" cy="72" r="1.5" fill="var(--white)" />
+          <circle cx="42" cy="68" r="1.5" fill="var(--white)" />
+        </svg>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+          <span>STAMINA</span><span>95%</span>
+        </div>
+        <div class="hud-progress-bar" style="width: calc(100% - 42px);"><div class="hud-progress-fill" style="width: 95%;"></div></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 14px;">
+          <span>SYS LOAD</span><span>ACTIVE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Left: Match Data HUD -->
+    <div class="hud-panel hud-bottom-left">
+      <div class="hud-header">COMMUNITY DATA</div>
+      <div class="hud-content">
+        <div>ECOSYSTEM: ACTIVE</div>
+        <div>ROSTER SIZE: 400+</div>
+        <div>AVG RATING: 8.9 / 10</div>
+      </div>
+    </div>
+
+    <!-- Bottom Right: Team Vision HUD -->
+    <div class="hud-panel hud-bottom-right">
+      <div class="hud-header">TEAM VISION</div>
+      <div class="hud-content">
+        <div>GOAL: HYD GRASSROOTS</div>
+        <div>TECH SUPPORT: HIGH</div>
+        <div>SESSION: WEEKLY RUNS</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="reveal">
+    
+    <h2 class="section-title">Why Play With Us<span style="color:var(--neon-violet)"></span></h2>
+  </div>
+  <div class="benefits-layout reveal">
+    <div class="benefit-group">
+      <div class="benefit-group-title">Ecosystem Features</div>
+      <div class="benefit-item">
+        <div class="benefit-icon-wrap"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="benefit-text">Stress-Free Matchmaking: Simply register individually, and we balance the teams. No logistics headaches.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon-wrap"><i class="fa-solid fa-ranking-star"></i></div>
+        <div class="benefit-text">Skill Level Segregation: Play in environments optimized for your pace—from casual kickabouts to pro-level cups.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon-wrap"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <div class="benefit-text">Flexible Pay-and-Play: Seamless online booking. Pay only when you play with highly convenient weekend slots.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon-wrap"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="benefit-text">Premium Turf Standard: Play on top-tier facilities with curations designed for visual and tactical excellence.</div>
+      </div>
+    </div>
+    
+    <div class="benefit-group">
+      <div class="benefit-group-title">Community Advantages</div>
+      <div class="benefit-item">
+        <div class="benefit-icon-wrap"><i class="fa-solid fa-users"></i></div>
+        <div class="benefit-text">Friendships & Networking: Build strong, positive social circles and lifelong friendships through Hyderabad's premium sport network.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon-wrap"><i class="fa-solid fa-person-running"></i></div>
+        <div class="benefit-text">Grassroots Development: Opportunities for standout talents to get exposed to competitive football leagues and coaching.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon-wrap"><i class="fa-solid fa-user-check"></i></div>
+        <div class="benefit-text">Safe & Organized: Professional referees, proper gear, and strict sportsmanship rules to ensure a fun, healthy environment.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon-wrap"><i class="fa-solid fa-heart"></i></div>
+        <div class="benefit-text">Year-Round Engagement: Digital leagues, e-football console matches, and community events to keep football lovers connected.</div>
+      </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="reveal" style="text-align: center; margin-bottom: 30px;">
+    <div class="section-label">Community Voices</div>
+    <h2 class="section-title">WHAT PLAYERS <span>SAY</span></h2>
+  </div>
+  
+  <div class="testimonials-container reveal">
+    <div class="testimonials-wrapper">
+      <div class="testimonials-track" id="testimonialsTrack">
+        <!-- Slide 1 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card-premium">
+            <p class="testimonial-quote">"The quality of weekly matches organized by Endorse Football is truly top-tier. The squads are incredibly well-balanced, which keeps every pay-and-play session intense, competitive, and highly rewarding. The community vibes are unmatched!"</p>
+            <div class="testimonial-author-info">
+              <div class="author-meta">
+                <div class="author-avatar">RS</div>
+                <div>
+                  <div class="author-name-tag">Rohan Sharma</div>
+                  <div class="author-role-tag">Weekly Pay-and-Play regular</div>
+                </div>
+              </div>
+              <div class="author-stats-badge">Matches: 48 | MVP: 7</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card-premium">
+            <p class="testimonial-quote">"The 2v2 KickFlix foot-volleyball format has completely elevated my technical game and first touch. The speed, skill requirement, and floodlit court atmosphere are exactly what grassroots football in Hyderabad needed."</p>
+            <div class="testimonial-author-info">
+              <div class="author-meta">
+                <div class="author-avatar">AV</div>
+                <div>
+                  <div class="author-name-tag">Aditya Verma</div>
+                  <div class="author-role-tag">KickFlix Arena Cup Winner</div>
+                </div>
+              </div>
+              <div class="author-stats-badge">Wins: 14 | Win Rate: 82%</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card-premium">
+            <p class="testimonial-quote">"From weekend casual kickabouts to structured grassroots leagues, Endorse Football does an exceptional job. Stands out as one of Hyderabad's most active, organized, and welcoming sports environments."</p>
+            <div class="testimonial-author-info">
+              <div class="author-meta">
+                <div class="author-avatar">SS</div>
+                <div>
+                  <div class="author-name-tag">Sanya Sen</div>
+                  <div class="author-role-tag">Grassroots Cup Striker</div>
+                </div>
+              </div>
+              <div class="author-stats-badge">Goals: 18 | Assist: 9</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="testimonial-nav-btns">
+      <button class="testimonial-btn-arrow" id="btnPrevTestimonial" aria-label="Previous Testimonial" onclick="slideTestimonials(-1)"><i class="fa-solid fa-arrow-left"></i></button>
+      <button class="testimonial-btn-arrow" id="btnNextTestimonial" aria-label="Next Testimonial" onclick="slideTestimonials(1)"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM FEED MOCKUP -->
+<section id="instagram-feed">
+  <div class="ambient-particle-container" id="igParticles"></div>
+  <div class="reveal" style="text-align: center; margin-bottom: 50px;">
+    <div class="section-label">Stay Connected</div>
+    <h2 class="section-title">FOLLOW <span style="color:var(--neon-violet)">@ENDORSEFOOTBALL</span></h2>
+  </div>
+  
+  <a href="https://www.instagram.com/endorsefootball/" target="_blank" class="ig-header-profile reveal">
+    <div class="ig-profile-left">
+      <div class="ig-profile-avatar">
+        <img src="insta_logo.jpg" alt="Endorse Football Logo">
+      </div>
+      <div class="ig-profile-details">
+        <h3>endorsefootball <i class="fa-solid fa-circle-check"></i></h3>
+        <p>Hyderabad's fastest-growing football community ⚽ Active 400+ members ecosystem</p>
+        <div class="ig-stats">
+          <span><strong>122</strong> posts</span>
+          <span><strong>366</strong> followers</span>
+          <span><strong>12</strong> following</span>
+        </div>
+      </div>
+    </div>
+    <div class="ig-follow-btn"><i class="fa-brands fa-instagram"></i> Follow Community</div>
+  </a>
+
+  <div class="ig-grid reveal">
+    <!-- Post 1 -->
+    <div class="ig-card" data-post-idx="0">
+      <div class="ig-media-placeholder">
+        <i class="fa-solid fa-video media-type-icon"></i>
+        <img src="hyderabad_football_match.png" alt="Under the floodlights match" class="ig-card-img">
+        <div class="ig-overlay">
+          <div class="ig-overlay-stats">
+            <span onclick="triggerLike(this, 0)"><i class="fa-solid fa-heart" style="color:#ff304f"></i> <span class="like-counter">128</span></span>
+            <span><i class="fa-solid fa-comment"></i> 14</span>
+          </div>
+          <p class="ig-caption">Under the floodlights at Olympians Arena! Weekly Pay-and-Play sessions in full swing. Join us this Wednesday! ⚽🔥 #endorsefootball #hyderabad</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Post 2 -->
+    <div class="ig-card" data-post-idx="1">
+      <div class="ig-media-placeholder">
+        <i class="fa-solid fa-image media-type-icon"></i>
+        <img src="football_tournament_trophy.png" alt="Champions trophy" class="ig-card-img">
+        <div class="ig-overlay">
+          <div class="ig-overlay-stats">
+            <span onclick="triggerLike(this, 1)"><i class="fa-solid fa-heart" style="color:#ff304f"></i> <span class="like-counter">256</span></span>
+            <span><i class="fa-solid fa-comment"></i> 32</span>
+          </div>
+          <p class="ig-caption">Champions of the Grassroots Cup! 🏆 An incredible display of teamwork, passion, and elite football. Next edition coming soon! #legends #playhard</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Post 3 -->
+    <div class="ig-card" data-post-idx="2">
+      <div class="ig-media-placeholder">
+        <i class="fa-solid fa-video media-type-icon"></i>
+        <img src="kickflix_foot_volley.png" alt="KickFlix foot volley match" class="ig-card-img">
+        <div class="ig-overlay">
+          <div class="ig-overlay-stats">
+            <span onclick="triggerLike(this, 2)"><i class="fa-solid fa-heart" style="color:#ff304f"></i> <span class="like-counter">184</span></span>
+            <span><i class="fa-solid fa-comment"></i> 24</span>
+          </div>
+          <p class="ig-caption">Fast-paced, high flair! 2v2 KickFlix foot-volleyball at Jubilee Hills. Who wants to challenge our reigning champions? 💫👑 #kickflix #skills</p>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section id="faq">
+  <div class="reveal" style="text-align: center; margin-bottom: 30px;">
+    <div class="section-label">Common Queries</div>
+    <h2 class="section-title">FREQUENTLY ASKED <span>QUESTIONS</span></h2>
+  </div>
+  
+  <div class="faq-container reveal">
+    <!-- FAQ 1 -->
+    <div class="faq-item-premium">
+      <button class="faq-trigger-btn" onclick="toggleFaq(this)">
+        <span class="faq-question-text">How do I register for the weekly pay-and-play sessions?</span>
+        <div class="faq-icon-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+      </button>
+      <div class="faq-content-wrap">
+        <p class="faq-answer-text">It's incredibly simple! Just join our official WhatsApp community group via the links on this website. Our squad coordinators post match slot schedules, turf venues, and dynamic registration links weekly. You book individually, and we handle squad balancing.</p>
+      </div>
+    </div>
+    
+    <!-- FAQ 2 -->
+    <div class="faq-item-premium">
+      <button class="faq-trigger-btn" onclick="toggleFaq(this)">
+        <span class="faq-question-text">What is the skill level requirement to play?</span>
+        <div class="faq-icon-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+      </button>
+      <div class="faq-content-wrap">
+        <p class="faq-answer-text">We cater to all skill levels! We organize separate sessions for casual players who want to kickabout, have fun, and network, as well as highly intensive competitive runs for seasoned players and team rosters.</p>
+      </div>
+    </div>
+    
+    <!-- FAQ 3 -->
+    <div class="faq-item-premium">
+      <button class="faq-trigger-btn" onclick="toggleFaq(this)">
+        <span class="faq-question-text">Where are the matches played in Hyderabad?</span>
+        <div class="faq-icon-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+      </button>
+      <div class="faq-content-wrap">
+        <p class="faq-answer-text">Our primary partner venue is Olympians Arena in Jubilee Hills. However, we host weekly runs and cup tournaments across premium football turfs in Secunderabad, Madhapur, Jubilee Hills, and Gachibowli depending on roster allocations.</p>
+      </div>
+    </div>
+    
+    <!-- FAQ 4 -->
+    <div class="faq-item-premium">
+      <button class="faq-trigger-btn" onclick="toggleFaq(this)">
+        <span class="faq-question-text">What is KickFlix and how can I participate?</span>
+        <div class="faq-icon-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+      </button>
+      <div class="faq-content-wrap">
+        <p class="faq-answer-text">KickFlix is our innovative 2v2 foot-volleyball style grassroots tournament format. It prioritizes fast transitions, stellar touches, and extreme flair. Keep an eye on our community announcements for KickFlix Arena Cup registrations, or test the gameplay using the interactive KickFlix Arena Simulator on this website!</p>
+      </div>
+    </div>
+    
+    <!-- FAQ 5 -->
+    <div class="faq-item-premium">
+      <button class="faq-trigger-btn" onclick="toggleFaq(this)">
+        <span class="faq-question-text">Can I register as a whole squad for tournaments?</span>
+        <div class="faq-icon-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+      </button>
+      <div class="faq-content-wrap">
+        <p class="faq-answer-text">Absolutely! For both our 5v5 floodlit cups and major 7v7 leagues, we accept full squad team registrations. Just fill out our contact form or ping the league coordinators directly on WhatsApp to secure a roster slot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info reveal-left">
+    <div class="section-label">Connect With Us</div>
+    <h2 class="section-title">JOIN THE <span>COMMUNITY</span></h2>
+    <p class="contact-desc">Ready to play weekly matches, register a squad for tournaments, or collaborate as a venue or brand sponsor? Reach out to us today to get onto the pitch.</p>
+    <div class="contact-details">
+      <a href="https://chat.whatsapp.com/CNw4HiQEtDc3uQSNmY2r6k" target="_blank" class="contact-detail" style="text-decoration:none;">
+        <div class="contact-detail-icon" style="background:rgba(37,211,102,0.15); color:#25D366;"><i class="fa-brands fa-whatsapp"></i></div>
+        <div class="contact-detail-text">Join WhatsApp Community Group</div>
+      </a>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><i class="fa-solid fa-envelope"></i></div>
+        <div class="contact-detail-text">info@endorsefootball.com</div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><i class="fa-solid fa-phone"></i></div>
+        <div class="contact-detail-text">+91 98480 22338</div>
+      </div>
+      <a href="https://maps.app.goo.gl/zj7HyLzYieBV5NyP9" target="_blank" class="contact-detail" style="text-decoration:none;">
+        <div class="contact-detail-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <div class="contact-detail-text">Olympians Arena, Jubilee Hills, Hyderabad - 500033</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-form-container reveal-right">
+    <form class="contact-form" id="scoutContactForm" novalidate>
+      <div class="form-group" id="groupName">
+        <label for="formName">Player Name / Team Name</label>
+        <input type="text" id="formName" placeholder="Enter your full name or team name">
+        <div class="error-message">Name cannot be empty. Please enter a valid name.</div>
+      </div>
+      <div class="form-group" id="groupEmail">
+        <label for="formEmail">Email Address</label>
+        <input type="email" id="formEmail" placeholder="e.g. player@domain.com">
+        <div class="error-message">Please enter a valid email address (e.g. name@domain.com).</div>
+      </div>
+      <div class="form-group" id="groupMsg">
+        <label for="formMsg">How would you like to join?</label>
+        <textarea id="formMsg" placeholder="Tell us if you want weekly games, tournament slots, or arena partnerships..."></textarea>
+        <div class="error-message">Message must be at least 10 characters long.</div>
+      </div>
+      <button type="submit" class="form-submit">
+        <span>Join Ecosystem</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ONLINE CTA -->
+<section id="online-cta">
+  <div class="cta-ball"></div>
+  <div class="reveal">
+    <h2 class="section-title">BECOME A <span>PART OF THE COMMUNITY</span></h2>
+    <a href="https://chat.whatsapp.com/CNw4HiQEtDc3uQSNmY2r6k" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px;">
+      <i class="fa-brands fa-whatsapp"></i> <span>Join The Community Now</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo-container" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})">
+        <img src="logo_processed.png" alt="Endorse Football" class="brand-logo-img">
+      </div>
+      <p>Providing Hyderabad's football lovers a structured, accessible, exciting, and welcoming community turf ecosystem. Built with passion.</p>
+    </div>
+    
+    <div class="footer-col">
+      <h5>Platform</h5>
+      <ul>
+        <li><a href="#about">Why Us</a></li>
+        <li><a href="#scouting-hub">Events</a></li>
+        <li><a href="#kickflix">KickFlix</a></li>
+        <li><a href="#features">Ecosystem</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Community</h5>
+      <ul>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#mission">Our Mission</a></li>
+        <li><a href="https://chat.whatsapp.com/CNw4HiQEtDc3uQSNmY2r6k" target="_blank" style="color:#25D366;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Group</a></li>
+        <li><a href="https://www.instagram.com/endorsefootball/" target="_blank">Instagram Roster</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Scouting Updates</h5>
+      <p class="newsletter-desc">Subscribe to stay updated with pay-and-play matches, slots, and tournament listings.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to Endorse Football updates!'); this.reset();">
+        <input type="email" placeholder="Your Email Address" class="newsletter-input" required>
+        <button type="submit" class="newsletter-submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Endorse Football. All rights reserved. Developed for grassroots football excellence in Hyderabad.</p>
+    <div class="social-links">
+      <a href="https://chat.whatsapp.com/CNw4HiQEtDc3uQSNmY2r6k" target="_blank" class="social-link" aria-label="WhatsApp" style="color:#25D366; border-color:rgba(37,211,102,0.3);"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/endorsefootball/" target="_blank" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* =========================================================================
+     1. PRELOADER & ASSETS SIMULATION
+     ========================================================================= */
+  window.addEventListener('DOMContentLoaded', () => {
+    const bar = document.getElementById('preloaderBar');
+    const percent = document.getElementById('preloaderPercent');
+    const preloader = document.getElementById('preloader');
+    
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += Math.floor(Math.random() * 8) + 3;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(interval);
+        setTimeout(() => {
+          preloader.classList.add('loaded');
+          document.body.classList.add('app-loaded');
+          startStatsCountUp();
+        }, 300);
+      }
+      bar.style.width = progress + '%';
+      percent.textContent = progress + '%';
+    }, 40);
+  });
+
+  /* =========================================================================
+     2. PREMIUM CUSTOM CURSOR INTERACTION
+     ========================================================================= */
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
+  });
+
+  // Lag effect (LERP) for cursor follower ring
+  function animateCursorRing() {
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+    cursorRing.style.transform = `translate3d(${ringX - 18}px, ${ringY - 18}px, 0)`;
+    requestAnimationFrame(animateCursorRing);
+  }
+  animateCursorRing();
+
+  // Scale cursors on hovering interactive elements
+  const hoverables = document.querySelectorAll('a, button, .nav-logo-container, .prospect-selector-card, .form-group input, .form-group textarea, .ig-card');
+  hoverables.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      document.body.classList.add('cursor-hover');
+    });
+    el.addEventListener('mouseleave', () => {
+      document.body.classList.remove('cursor-hover');
+    });
+  });
+
+  /* =========================================================================
+     3. SCROLL PROGRESS & SCROLL REVEALS
+     ========================================================================= */
+  const progressFill = document.getElementById('scrollProgress');
+  
+  window.addEventListener('scroll', () => {
+    const windowScroll = document.documentElement.scrollTop || document.body.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (windowScroll / height) * 100;
+    progressFill.style.width = scrolled + '%';
+  });
+
+  // IntersectionObserver for Scroll Reveals
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target); // Trigger only once
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  reveals.forEach(el => revealObserver.observe(el));
+
+  /* =========================================================================
+     4. STATS COUNT-UP ANIMATION
+     ========================================================================= */
+  function startStatsCountUp() {
+    const statNumbers = document.querySelectorAll('.count-up');
+    statNumbers.forEach(target => {
+      const limit = parseInt(target.getAttribute('data-target'));
+      let current = 0;
+      const duration = 2200; // 2.2 seconds of highly satisfying rolling count
+      const totalSteps = 60; // 60 updates for absolute fluidity
+      const stepTime = duration / totalSteps; // ~36ms per step (perfect ~30fps feel)
+      const increment = Math.ceil(limit / totalSteps);
+      
+      const counter = setInterval(() => {
+        current += increment;
+        if (current >= limit) {
+          target.textContent = limit + '+';
+          clearInterval(counter);
+          
+          // Ultra-rapid real-time ticking community growth simulation
+          if (target.id === 'statMembers') {
+            startLiveCounting(target, limit, 1500, 3); // increment members every 1.5s (rapid)
+          } else if (target.id === 'statPlays') {
+            startLiveCounting(target, limit, 3500, 2); // increment plays every 3.5s (rapid)
+          } else if (target.id === 'statTournaments') {
+            startLiveCounting(target, limit, 6000, 1); // increment tournaments every 6s (rapid)
+          }
+        } else {
+          target.textContent = current;
+        }
+      }, stepTime);
+    });
+  }
+
+  // Live real-time community growth ticker with glowing neon pulse effect
+  function startLiveCounting(element, startVal, intervalMs, incrementMax) {
+    let currentVal = startVal;
+    setInterval(() => {
+      const increment = Math.floor(Math.random() * incrementMax) + 1;
+      currentVal += increment;
+      element.textContent = currentVal + '+';
+      
+      // Soft glowing pulse animation on increment
+      element.style.color = 'var(--neon-violet)';
+      element.style.textShadow = '0 0 15px var(--neon-violet)';
+      element.style.transition = 'color 0.15s ease, text-shadow 0.15s ease';
+      setTimeout(() => {
+        element.style.color = '';
+        element.style.textShadow = '';
+      }, 700);
+    }, intervalMs);
+  }
+
+  /* =========================================================================
+     5. THREE.JS 3D GLB FOOTBALL SCENE (Jabulani.glb Loader)
+     ========================================================================= */
+  (function initThreeJS() {
+    const canvas = document.getElementById('heroCanvas3D');
+    const container = canvas.parentElement;
+    
+    const scene = new THREE.Scene();
+    
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 1, 1000);
+    camera.position.z = 285; // Constant Z distance to avoid resizing or compression of the ball
+
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+
+    // lights for standard / physical materials in the GLTF model
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.95);
+    keyLight.position.set(100, 150, 100);
+    scene.add(keyLight);
+
+    // Glowing thematic directional lights
+    const purpleLight = new THREE.DirectionalLight(0xd946ef, 0.85);
+    purpleLight.position.set(-100, -80, 80);
+    scene.add(purpleLight);
+
+    const cyanLight = new THREE.DirectionalLight(0x06b6d4, 0.75);
+    cyanLight.position.set(-50, 100, -100);
+    scene.add(cyanLight);
+
+    // Group to hold loaded model and helper rings
+    const objectGroup = new THREE.Group();
+    scene.add(objectGroup);
+
+    // Orbiting HUD rings
+    const ringGeo1 = new THREE.RingGeometry(110, 112, 64);
+    const ringMat1 = new THREE.MeshBasicMaterial({ color: 0xd946ef, side: THREE.DoubleSide, transparent: true, opacity: 0.15 });
+    const ringMesh1 = new THREE.Mesh(ringGeo1, ringMat1);
+    ringMesh1.rotation.x = Math.PI / 2;
+    objectGroup.add(ringMesh1);
+
+    const ringGeo2 = new THREE.RingGeometry(116, 117.5, 64);
+    const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x06b6d4, side: THREE.DoubleSide, transparent: true, opacity: 0.1 });
+    const ringMesh2 = new THREE.Mesh(ringGeo2, ringMat2);
+    ringMesh2.rotation.y = Math.PI / 4;
+    objectGroup.add(ringMesh2);
+
+    // Load GLB Football model
+    const loader = new THREE.GLTFLoader();
+    let footballModel = null;
+
+    loader.load('brazuka_ball.glb', function (gltf) {
+      const model = gltf.scene;
+
+      // Create a wrapper group specifically to offset the center pivot
+      const wrapperGroup = new THREE.Group();
+      wrapperGroup.add(model);
+
+      // Calculate bounding box center of loaded meshes
+      const box = new THREE.Box3().setFromObject(wrapperGroup);
+      const center = new THREE.Vector3();
+      box.getCenter(center);
+      
+      // Shift model so its exact physical center aligns with local (0, 0, 0) of wrapperGroup
+      model.position.set(-center.x, -center.y, -center.z);
+
+      // Now scale the wrapper group to the desired visual target size
+      // Target dimensions: ~190 units so it sits perfectly in the background and inside HUD rings
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      const maxDim = Math.max(size.x, size.y, size.z);
+      const targetSize = 170;
+      const scaleFactor = targetSize / maxDim;
+      wrapperGroup.scale.set(scaleFactor, scaleFactor, scaleFactor);
+      
+      objectGroup.add(wrapperGroup);
+      footballModel = wrapperGroup;
+      
+      console.log('Jabulani 3D Football model loaded and centered successfully!');
+    }, undefined, function (error) {
+      console.error('Error loading jabulani.glb model:', error);
+      
+      // Fallback wireframe shape if GLB fails to load
+      const fallbackGeo = new THREE.SphereGeometry(75, 12, 12);
+      const fallbackMat = new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true, transparent: true, opacity: 0.25 });
+      footballModel = new THREE.Mesh(fallbackGeo, fallbackMat);
+      objectGroup.add(footballModel);
+    });
+
+    // Mouse parallax offsets
+    let normMouseX = 0, normMouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      normMouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      normMouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    // Scroll Rotation Tracker variables
+    let scrollRotationY = 0;
+    let autoRotationY = 0;
+
+    let targetScrollY = 0;
+    let currentScrollY = 0;
+
+    window.addEventListener('scroll', () => {
+      targetScrollY = window.scrollY || document.documentElement.scrollTop;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // Continuous automatic background rotation (purely horizontal - slowed down)
+      autoRotationY += 0.0003;
+      
+      ringMesh1.rotation.z -= 0.0005;
+      ringMesh2.rotation.y += 0.0003;
+
+      // Smooth scroll tracking (LERP)
+      currentScrollY += (targetScrollY - currentScrollY) * 0.06;
+
+      // Bind rotation direction to scroll progress (slowed down)
+      // Spinning front from left to right on scroll down (requires negative coefficient)
+      scrollRotationY = -currentScrollY * 0.0015;
+
+      // Combine auto rotation + scroll-based rotation + mouse parallax offset
+      objectGroup.rotation.y = autoRotationY + scrollRotationY + (normMouseX * 0.4);
+      // Strictly horizontal rotation: tilted forward constantly, and subtle mouse parallax vertical offset
+      objectGroup.rotation.x = 0.25 + (-normMouseY * 0.15);
+
+      // Positioned exactly at the center of the site
+      objectGroup.position.x = 0;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+  })();
+
+  /* =========================================================================
+     6. INTERACTIVE EVENTS HUB TAB SWITCHER
+     ========================================================================= */
+  window.switchEventsTab = function(tabType) {
+    const buttons = document.querySelectorAll('.btn-tab');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    
+    // Set active button and toggle active grid
+    if (tabType === 'future') {
+      document.getElementById('btnEventsFuture').classList.add('active');
+      document.getElementById('eventsGridFuture').style.display = 'grid';
+      document.getElementById('eventsGridPast').style.display = 'none';
+    } else {
+      document.getElementById('btnEventsPast').classList.add('active');
+      document.getElementById('eventsGridFuture').style.display = 'none';
+      document.getElementById('eventsGridPast').style.display = 'grid';
+    }
+  }
+
+  /* =========================================================================
+     6.1 KICKFLIX SVG INTERACTIVE SIMULATOR ANIMATIONS
+     ========================================================================= */
+  let currentBallSide = 'left'; // left or right
+  let isBallAnimating = false;
+
+  window.triggerPass = function(type) {
+    if (isBallAnimating) return;
+    isBallAnimating = true;
+
+    // Toggle simulator button active classes
+    const buttons = document.querySelectorAll('.btn-sim');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    document.getElementById('btnSim' + type.charAt(0).toUpperCase() + type.slice(1)).classList.add('active');
+
+    const ball = document.getElementById('soccerBall');
+    const playerLeft = document.getElementById('playerLeft');
+    const playerRight = document.getElementById('playerRight');
+
+    const fromX = currentBallSide === 'left' ? 150 : 450;
+    const toX = currentBallSide === 'left' ? 450 : 150;
+    const yVal = 210;
+
+    // Bezier curve calculations based on type of pass
+    let controlY = 30; // Volley
+    let duration = 900; // ms
+    if (type === 'header') {
+      controlY = 120; // Fast flat arc
+      duration = 650;
+    } else if (type === 'chest') {
+      controlY = 80; // Balanced arc
+      duration = 800;
+    }
+
+    const controlX = 300;
+    const start = performance.now();
+
+    // Pulse active kicker player
+    const kicker = currentBallSide === 'left' ? playerLeft : playerRight;
+    kicker.style.transform = 'scale(1.3)';
+    kicker.style.transition = 'transform 0.2s';
+    kicker.setAttribute('fill', kicker.getAttribute('stroke'));
+    setTimeout(() => {
+      kicker.style.transform = 'scale(1)';
+      kicker.setAttribute('fill', 'rgba(6, 182, 212, 0.2)');
+    }, 200);
+
+    function runAnim(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Quadratic Bezier interpolation formulas
+      const currentX = (1 - progress) * (1 - progress) * fromX + 2 * (1 - progress) * progress * controlX + progress * progress * toX;
+      const currentY = (1 - progress) * (1 - progress) * yVal + 2 * (1 - progress) * progress * controlY + progress * progress * yVal;
+
+      ball.setAttribute('transform', `translate(${currentX}, ${currentY})`);
+
+      if (progress < 1) {
+        requestAnimationFrame(runAnim);
+      } else {
+        // Animation finished
+        currentBallSide = currentBallSide === 'left' ? 'right' : 'left';
+        isBallAnimating = false;
+
+        // Pulse receiver
+        const receiver = currentBallSide === 'left' ? playerLeft : playerRight;
+        receiver.style.transform = 'scale(1.4)';
+        receiver.style.transition = 'transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        setTimeout(() => {
+          receiver.style.transform = 'scale(1)';
+        }, 150);
+      }
+    }
+
+    requestAnimationFrame(runAnim);
+  }
+
+  /* =========================================================================
+     6.2 INSTAGRAM MOCKUP INTERACTIVE ACTIONS
+     ========================================================================= */
+  window.triggerLike = function(element, index) {
+    const counter = element.querySelector('.like-counter');
+    let currentLikes = parseInt(counter.textContent);
+    currentLikes++;
+    counter.textContent = currentLikes;
+
+    // Custom heart bubble pop animation
+    const heart = document.createElement('i');
+    heart.className = 'fa-solid fa-heart heart-bubble';
+    
+    // Position floating heart near cursor clients
+    const rect = element.getBoundingClientRect();
+    heart.style.left = (event.clientX - rect.left - 10) + 'px';
+    heart.style.top = (event.clientY - rect.top - 20) + 'px';
+
+    element.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 850);
+  }
+
+  // Redirect entire .ig-card click to Instagram, unless clicking on interactive stats span
+  document.querySelectorAll('.ig-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.ig-overlay-stats span')) {
+        return; // Don't redirect, triggerLike handles this
+      }
+      window.open('https://www.instagram.com/endorsefootball/', '_blank');
+    });
+  });
+
+  /* =========================================================================
+     6.3 AMBIENT FLOATING BG BUBBLES GENERATION
+     ========================================================================= */
+  function createAmbientParticles(containerId, count) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    for (let i = 0; i < count; i++) {
+      const bubble = document.createElement('div');
+      bubble.className = 'ambient-bubble';
+      
+      const size = Math.random() * 80 + 30; // 30px to 110px
+      const left = Math.random() * 100; // %
+      const delay = Math.random() * 8; // delay in seconds
+      const duration = Math.random() * 10 + 8; // float speeds
+
+      bubble.style.width = size + 'px';
+      bubble.style.height = size + 'px';
+      bubble.style.left = left + '%';
+      bubble.style.animationDelay = delay + 's';
+      bubble.style.animationDuration = duration + 's';
+
+      container.appendChild(bubble);
+    }
+  }
+
+  // Create ambient particles for sections
+  createAmbientParticles('kickflixParticles', 6);
+  createAmbientParticles('igParticles', 8);
+
+  /* =========================================================================
+     7. NAVIGATION ACTIVE SCROLL HIGHLIGHT & MOBILE TOGGLE
+     ========================================================================= */
+  const navItems = document.querySelectorAll('.nav-link-item');
+  const sections = document.querySelectorAll('section');
+
+  window.addEventListener('scroll', () => {
+    let currentId = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop;
+      const height = sec.offsetHeight;
+      if (pageYOffset >= top - 180) {
+        currentId = sec.getAttribute('id');
+      }
+    });
+
+    navItems.forEach(item => {
+      item.classList.remove('active');
+      if (item.getAttribute('href') === `#${currentId}`) {
+        item.classList.add('active');
+      }
+    });
+  });
+
+  // Hamburger menu toggle overlay
+  const hamburger = document.getElementById('hamburgerBtn');
+  const overlay = document.getElementById('mobileMenuOverlay');
+  const overlayLinks = document.querySelectorAll('.mobile-menu-links a');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    overlay.classList.toggle('active');
+  });
+
+  overlayLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+  });
+
+  /* =========================================================================
+     8. CONTACT FORM SUBMISSION & VALIDATION
+     ========================================================================= */
+  const form = document.getElementById('scoutContactForm');
+  const successModal = document.getElementById('successModal');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const nameGroup = document.getElementById('groupName');
+    const emailGroup = document.getElementById('groupEmail');
+    const msgGroup = document.getElementById('groupMsg');
+
+    const nameInput = document.getElementById('formName');
+    const emailInput = document.getElementById('formEmail');
+    const msgInput = document.getElementById('formMsg');
+
+    let isValid = true;
+
+    // Name Validation
+    if (nameInput.value.trim() === '') {
+      nameGroup.classList.add('error');
+      isValid = false;
+    } else {
+      nameGroup.classList.remove('error');
+    }
+
+    // Email validation (Simple Regex)
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(emailInput.value.trim())) {
+      emailGroup.classList.add('error');
+      isValid = false;
+    } else {
+      emailGroup.classList.remove('error');
+    }
+
+    // Message validation
+    if (msgInput.value.trim().length < 10) {
+      msgGroup.classList.add('error');
+      isValid = false;
+    } else {
+      msgGroup.classList.remove('error');
+    }
+
+    if (isValid) {
+      // Show high-end transmission success modal
+      successModal.classList.add('active');
+      form.reset();
+    }
+  });
+
+  window.closeModal = function() {
+    successModal.classList.remove('active');
+  }
+
+  /* =========================================================================
+     9. ADDED $10,000 UI/UX DYNAMIC JS INTERACTIONS
+     ========================================================================= */
+
+  // Testimonials Carousel Slide Logic
+  let currentTestimonialIdx = 0;
+  window.slideTestimonials = function(dir) {
+    const track = document.getElementById('testimonialsTrack');
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const total = slides.length;
+    if (total === 0) return;
+    currentTestimonialIdx = (currentTestimonialIdx + dir + total) % total;
+    track.style.transform = `translateX(-${currentTestimonialIdx * 100}%)`;
+  };
+
+  // FAQ Accordion Toggle Logic
+  window.toggleFaq = function(button) {
+    const faqItem = button.closest('.faq-item-premium');
+    const isActive = faqItem.classList.contains('active');
+    
+    // Close all FAQ items first for accordion behavior
+    document.querySelectorAll('.faq-item-premium').forEach(item => {
+      item.classList.remove('active');
+      const content = item.querySelector('.faq-content-wrap');
+      if (content) content.style.maxHeight = '0';
+    });
+    
+    // Toggle active state
+    if (!isActive) {
+      faqItem.classList.add('active');
+      const content = faqItem.querySelector('.faq-content-wrap');
+      if (content) content.style.maxHeight = content.scrollHeight + 'px';
+    }
+  };
+
+  // Reusable 3D Card Tilt Effect
+  function init3DTilt() {
+    const cards = document.querySelectorAll('.feature-card, .team-card, .event-card, .ig-card, .testimonial-card-premium');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const xc = rect.width / 2;
+        const yc = rect.height / 2;
+        const angleX = (yc - y) / 14; // degree limit
+        const angleY = (x - xc) / 14;
+        card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale3d(1.015, 1.015, 1.015)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+      });
+    });
+  }
+  init3DTilt();
+
+  // Subtle Sticky/Magnetic Cursor Follow Effect for Navigation & Icons
+  function initMagneticElements() {
+    const items = document.querySelectorAll('.nav-links a, .social-link, .brand-logo-img');
+    items.forEach(item => {
+      item.addEventListener('mousemove', (e) => {
+        const rect = item.getBoundingClientRect();
+        const x = e.clientX - rect.left - (rect.width / 2);
+        const y = e.clientY - rect.top - (rect.height / 2);
+        item.style.transform = `translate3d(${x * 0.32}px, ${y * 0.32}px, 0) scale(1.06)`;
+      });
+      item.addEventListener('mouseleave', () => {
+        item.style.transform = `translate3d(0, 0, 0) scale(1)`;
+      });
+    });
+  }
+  initMagneticElements();
+
+  // Track cursor position inside buttons for glowing radial background
+  function initButtonGlowTracking() {
+    const buttons = document.querySelectorAll('.btn-primary, .btn-outline, .form-submit');
+    buttons.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        btn.style.setProperty('--x', `${x}px`);
+        btn.style.setProperty('--y', `${y}px`);
+      });
+    });
+  }
+  initButtonGlowTracking();
+
+  // Custom Cursor Morph on text field focus
+  function initCursorMorph() {
+    const textInputs = document.querySelectorAll('.form-group input, .form-group textarea, .newsletter-input');
+    const ring = document.getElementById('cursorRing');
+    if (!ring) return;
+
+    textInputs.forEach(input => {
+      input.addEventListener('mouseenter', () => {
+        ring.style.borderRadius = '6px';
+        ring.style.width = '20px';
+        ring.style.height = '42px';
+        ring.style.borderColor = 'var(--neon-blue)';
+        ring.style.backgroundColor = 'rgba(6, 182, 212, 0.05)';
+        ring.style.boxShadow = '0 0 15px rgba(6, 182, 212, 0.2)';
+      });
+      input.addEventListener('mouseleave', () => {
+        ring.style.borderRadius = '50%';
+        ring.style.width = '36px';
+        ring.style.height = '36px';
+        ring.style.borderColor = '';
+        ring.style.backgroundColor = '';
+        ring.style.boxShadow = '';
+      });
+    });
+  }
+  initCursorMorph();
+</script>
+</body>
+</html>
